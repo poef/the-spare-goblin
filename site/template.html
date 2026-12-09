@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{BOOK_TITLE}}</title>
+<meta name="description" content="A serial set in Bellweather, an old text game with a few regulars and one new player: a goblin called Pipkin.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%238fae5a' stroke='%232b2118' stroke-width='1.5' d='M10 14 Q4 11 1 5 Q3 15 10 19Z M22 14 Q28 11 31 5 Q29 15 22 19Z'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%238fae5a' stroke='%232b2118' stroke-width='1.5'/%3E%3Ccircle cx='13' cy='16' r='1.6' fill='%232b2118'/%3E%3Ccircle cx='19' cy='16' r='1.6' fill='%232b2118'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="reader.css">
+<script>
+  /* Apply saved reading preferences before first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add("js");
+    try {
+      var s = JSON.parse(localStorage.getItem("spare-goblin:settings") || "{}");
+      for (var k in s) if (typeof s[k] !== "object") d.dataset[k] = s[k];
+      if (s.size) d.style.setProperty("--size", s.size);
+      if (s.leading) d.style.setProperty("--leading", s.leading);
+    } catch (e) {}
+  })();
+</script>
+<script src="reader.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#reader">Skip to the story</a>
+
+<header class="bar bar-top" id="bar-top">
+  <button class="icon-btn js-only" id="open-toc" type="button" aria-haspopup="dialog" aria-controls="toc" title="Contents (T)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <span class="btn-label">Contents</span>
+  </button>
+  <p class="bar-title">
+    <span class="book-name">{{BOOK_TITLE}}</span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span id="current-chapter">Introduction</span>
+  </p>
+  <button class="icon-btn js-only" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" title="Reading settings (S)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8.5 5h1L15 19M5.2 14h7.6"/><path d="M15.5 19l3-8h.6l3 8m-5.6-2.6h4.8"/></svg>
+    <span class="btn-label">Settings</span>
+  </button>
+</header>
+
+<main id="reader" tabindex="-1">
+  <div id="viewport">
+    <div id="book">
+
+<section class="chapter intro" id="introduction" data-title="Introduction" data-label="" aria-labelledby="book-title">
+  <header class="title-page">
+    <p class="kicker">A serial in Bellweather</p>
+    <h1 id="book-title">{{BOOK_TITLE}}</h1>
+    <figure class="cover">
+      {{COVER}}
+      <figcaption>
+<pre class="log"><span class="ln">Pipkin says, "Good evening. I'm Pipkin."</span><span class="ln">TinOfPeas says, "so you said, love"</span></pre>
+      </figcaption>
+    </figure>
+    <p class="start js-only">
+      <a class="btn primary" href="#{{FIRST_ID}}" id="start-reading">Start reading</a>
+      <a class="btn" href="#" id="resume-reading" hidden>Continue</a>
+    </p>
+  </header>
+  <div class="chapter-body">
+{{INTRO}}
+  </div>
+  <nav class="intro-contents" aria-labelledby="intro-contents-h">
+    <h2 id="intro-contents-h">Episodes</h2>
+    {{INTRO_CONTENTS}}
+  </nav>
+</section>
+
+{{CHAPTERS}}
+
+      <span class="end-marker" aria-hidden="true"></span>
+    </div>
+  </div>
+</main>
+
+<footer class="bar bar-bottom js-only" id="bar-bottom">
+  <button class="icon-btn" id="prev" type="button" aria-label="Previous page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <div class="progress">
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+    <p class="progress-text" id="progress-text"></p>
+  </div>
+  <button class="icon-btn" id="next" type="button" aria-label="Next page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</footer>
+
+<div class="sr-only" aria-live="polite" id="announcer"></div>
+
+<!-- Contents ------------------------------------------------------------- -->
+<dialog class="sheet sheet-left" id="toc" aria-labelledby="toc-h">
+  <div class="sheet-head">
+    <h2 id="toc-h">Contents</h2>
+    <button class="icon-btn close" type="button" data-close aria-label="Close contents">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav aria-labelledby="toc-h">
+    <a class="toc-intro" href="#introduction" data-target="introduction">Introduction</a>
+    {{TOC}}
+  </nav>
+  <p class="sheet-foot">{{EPISODE_COUNT}} episodes so far. A tick marks the ones you've finished.</p>
+</dialog>
+
+<!-- Settings ------------------------------------------------------------- -->
+<dialog class="sheet sheet-right" id="settings" aria-labelledby="settings-h">
+  <div class="sheet-head">
+    <h2 id="settings-h">Reading settings</h2>
+    <button class="icon-btn close" type="button" data-close aria-label="Close settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <form class="settings" id="settings-form" onsubmit="return false">
+    <fieldset class="seg">
+      <legend>Colours</legend>
+      <label><input type="radio" name="theme" value="auto"><span>Auto</span></label>
+      <label class="sw-light"><input type="radio" name="theme" value="light"><span>Light</span></label>
+      <label class="sw-paper"><input type="radio" name="theme" value="paper"><span>Paper</span></label>
+      <label class="sw-dark"><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+    </fieldset>
+
+    <div class="row switch-row">
+      <label for="contrast">High contrast</label>
+      <input type="checkbox" role="switch" id="contrast" name="contrast" value="high">
+    </div>
+
+    <div class="row range-row">
+      <label for="size">Text size</label>
+      <div class="stepper">
+        <button type="button" class="icon-btn small" data-step="size" data-dir="-1" aria-label="Smaller text"><span aria-hidden="true" style="font-size:.8em">A</span></button>
+        <input type="range" id="size" name="size" min="0.8" max="2.2" step="0.05">
+        <button type="button" class="icon-btn small" data-step="size" data-dir="1" aria-label="Larger text"><span aria-hidden="true" style="font-size:1.25em">A</span></button>
+      </div>
+      <output for="size" id="size-out"></output>
+    </div>
+
+    <div class="row range-row">
+      <label for="leading">Line spacing</label>
+      <div class="stepper">
+        <button type="button" class="icon-btn small" data-step="leading" data-dir="-1" aria-label="Tighter lines">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 12h14M5 15h14"/></svg>
+        </button>
+        <input type="range" id="leading" name="leading" min="1.2" max="2.4" step="0.1">
+        <button type="button" class="icon-btn small" data-step="leading" data-dir="1" aria-label="Looser lines">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg>
+        </button>
+      </div>
+      <output for="leading" id="leading-out"></output>
+    </div>
+
+    <fieldset class="seg">
+      <legend>Typeface</legend>
+      <label><input type="radio" name="font" value="serif"><span class="f-serif">Book</span></label>
+      <label><input type="radio" name="font" value="sans"><span class="f-sans">Sans</span></label>
+      <label><input type="radio" name="font" value="legible"><span class="f-legible">Legible</span></label>
+    </fieldset>
+
+    <fieldset class="seg">
+      <legend>Letter and word spacing</legend>
+      <label><input type="radio" name="spacing" value="normal"><span>Normal</span></label>
+      <label><input type="radio" name="spacing" value="wide"><span>Wider</span></label>
+    </fieldset>
+
+    <fieldset class="seg">
+      <legend>Line length</legend>
+      <label><input type="radio" name="measure" value="narrow"><span>Short</span></label>
+      <label><input type="radio" name="measure" value="medium"><span>Medium</span></label>
+      <label><input type="radio" name="measure" value="wide"><span>Long</span></label>
+    </fieldset>
+
+    <fieldset class="seg">
+      <legend>Alignment</legend>
+      <label><input type="radio" name="align" value="left"><span>Ragged</span></label>
+      <label><input type="radio" name="align" value="justify"><span>Justified</span></label>
+    </fieldset>
+
+    <fieldset class="seg">
+      <legend>Layout</legend>
+      <label><input type="radio" name="layout" value="pages"><span>Pages</span></label>
+      <label><input type="radio" name="layout" value="scroll"><span>Scrolling</span></label>
+    </fieldset>
+
+    <div class="row switch-row" id="spread-row">
+      <label for="spread">Two pages side by side on wide screens</label>
+      <input type="checkbox" role="switch" id="spread" name="spread" value="on">
+    </div>
+
+    <div class="row switch-row">
+      <label for="motion">Animate page turns</label>
+      <input type="checkbox" role="switch" id="motion" name="motion" value="on">
+    </div>
+
+    <p class="row"><button type="button" class="btn" id="reset-settings">Reset to defaults</button></p>
+  </form>
+
+  <details class="keys">
+    <summary>Keyboard shortcuts</summary>
+    <dl>
+      <dt><kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd></dt><dd>Next page</dd>
+      <dt><kbd>←</kbd> <kbd>Shift</kbd>+<kbd>Space</kbd> <kbd>PgUp</kbd></dt><dd>Previous page</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous or next episode</dd>
+      <dt><kbd>T</kbd></dt><dd>Contents</dd>
+      <dt><kbd>S</kbd></dt><dd>Reading settings</dd>
+      <dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>Text size</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close a panel</dd>
+    </dl>
+    <p>On a touch screen, tap the edges or swipe to turn the page. Tap the middle to hide the toolbars.</p>
+  </details>
+</dialog>
+</body>
+</html>

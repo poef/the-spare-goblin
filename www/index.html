@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Spare Goblin</title>
+<meta name="description" content="A serial set in Bellweather, an old text game with a few regulars and one new player: a goblin called Pipkin.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%238fae5a' stroke='%232b2118' stroke-width='1.5' d='M10 14 Q4 11 1 5 Q3 15 10 19Z M22 14 Q28 11 31 5 Q29 15 22 19Z'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%238fae5a' stroke='%232b2118' stroke-width='1.5'/%3E%3Ccircle cx='13' cy='16' r='1.6' fill='%232b2118'/%3E%3Ccircle cx='19' cy='16' r='1.6' fill='%232b2118'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="reader.css">
+<script>
+  /* Apply saved reading preferences before first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add("js");
+    try {
+      var s = JSON.parse(localStorage.getItem("spare-goblin:settings") || "{}");
+      for (var k in s) if (typeof s[k] !== "object") d.dataset[k] = s[k];
+      if (s.size) d.style.setProperty("--size", s.size);
+      if (s.leading) d.style.setProperty("--leading", s.leading);
+    } catch (e) {}
+  })();
+</script>
+<script src="reader.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#reader">Skip to the story</a>
+
+<header class="bar bar-top" id="bar-top">
+  <button class="icon-btn js-only" id="open-toc" type="button" aria-haspopup="dialog" aria-controls="toc" title="Contents (T)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <span class="btn-label">Contents</span>
+  </button>
+  <p class="bar-title">
+    <span class="book-name">The Spare Goblin</span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span id="current-chapter">Introduction</span>
+  </p>
+  <button class="icon-btn js-only" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" title="Reading settings (S)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8.5 5h1L15 19M5.2 14h7.6"/><path d="M15.5 19l3-8h.6l3 8m-5.6-2.6h4.8"/></svg>
+    <span class="btn-label">Settings</span>
+  </button>
+</header>
+
+<main id="reader" tabindex="-1">
+  <div id="viewport">
+    <div id="book">
+
+<section class="chapter intro" id="introduction" data-title="Introduction" data-label="" aria-labelledby="book-title">
+  <header class="title-page">
+    <p class="kicker">A serial in Bellweather</p>
+    <h1 id="book-title">The Spare Goblin</h1>
+    <figure class="cover">
+      <svg class="cover-art" viewBox="0 -24 480 354" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cover-title cover-desc">
+  <title id="cover-title">Pipkin carries a chair upstairs</title>
+  <desc id="cover-desc">A small goblin with enormous ears climbs a staircase behind a walnut dining chair nearly as tall as he is, peering over the top rail. Three identical speech bubbles trail up the stairs behind him, each saying: Good evening. I'm Pipkin.</desc>
+  <style>
+    .ink{stroke:var(--art-ink,#2b2118);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .thin{stroke-width:1.6}
+    .wood{fill:var(--art-wood,#7a4a2a)}
+    .woodlight{fill:var(--art-wood-light,#9a6338)}
+    .skin{fill:var(--art-goblin,#8fae5a)}
+    .tunic{fill:var(--art-tunic,#b8863b)}
+    .stair{fill:var(--art-stair,#e6d8bf)}
+    .paper{fill:var(--art-paper,#fffaf0)}
+    .nofill{fill:none}
+    .inkfill{fill:var(--art-ink,#2b2118)}
+    .say{font-family:var(--font-serif,Georgia,serif);font-style:italic;font-size:15px;fill:var(--art-ink,#2b2118)}
+  </style>
+
+  <!-- stairs -->
+  <path class="stair ink" d="M0 330 V312 H70 V276 H160 V240 H250 V204 H340 V168 H430 V132 H480 V330 Z"/>
+  <path class="ink thin nofill" d="M70 312 H0 M160 276 H70 M250 240 H160 M340 204 H250 M430 168 H340" opacity=".35"/>
+
+  <!-- earlier introductions, trailing downstairs -->
+  <g opacity=".28">
+    <path class="paper ink thin" d="M18 200 h196 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-150 l-14 14 l2 -14 h-34 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12 z"/>
+    <text class="say" x="30" y="228">Good evening. I’m Pipkin.</text>
+  </g>
+  <g opacity=".5">
+    <path class="paper ink thin" d="M22 112 h196 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-140 l-14 14 l2 -14 h-44 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12 z"/>
+    <text class="say" x="34" y="140">Good evening. I’m Pipkin.</text>
+  </g>
+  <g>
+    <path class="paper ink thin" d="M252 -18 h196 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-118 l-30 26 l10 -26 h-48 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12 z"/>
+    <text class="say" x="264" y="10">Good evening. I’m Pipkin.</text>
+  </g>
+
+  <!-- goblin, behind the chair -->
+  <g>
+    <!-- feet -->
+    <ellipse class="tunic ink" cx="286" cy="199" rx="11" ry="5.5"/>
+    <ellipse class="tunic ink" cx="313" cy="199" rx="11" ry="5.5"/>
+    <!-- legs -->
+    <path class="skin ink" d="M282 178 v18 h8 v-18 z M306 178 v18 h8 v-18 z"/>
+    <!-- body -->
+    <path class="tunic ink" d="M270 104 q28 -10 56 0 l6 78 q-34 8 -68 0 z"/>
+    <!-- ears -->
+    <path class="skin ink" d="M280 76 q-24 -10 -52 -34 l6 10 l-4 3 q14 30 50 37 z"/>
+    <path class="skin ink" d="M318 76 q26 -10 54 -36 q-10 38 -52 50 z"/>
+    <path class="ink thin nofill" d="M274 80 q-16 -8 -30 -24 M325 80 q18 -8 34 -26" opacity=".45"/>
+    <!-- head -->
+    <circle class="skin ink" cx="299" cy="84" r="24"/>
+    <path class="ink thin nofill" d="M293 61 q-2 -8 -7 -10 M299 60 q1 -9 -2 -13 M305 61 q4 -7 9 -8"/>
+    <!-- eyes, looking up the stairs -->
+    <ellipse class="paper ink thin" cx="292" cy="79" rx="6" ry="7"/>
+    <ellipse class="paper ink thin" cx="309" cy="79" rx="6" ry="7"/>
+    <circle class="inkfill" cx="295" cy="77" r="2.6"/>
+    <circle class="inkfill" cx="312" cy="77" r="2.6"/>
+    <path class="ink thin nofill" d="M285 68 q6 -4 12 -1 M304 67 q6 -3 12 1"/>
+    <!-- nose resting on the rail -->
+    <path class="skin ink" d="M299 82 q10 10 15 24 q-1 4 -5 2 q-8 -6 -15 -12 z"/>
+  </g>
+
+  <!-- walnut dining chair -->
+  <g>
+    <!-- back legs -->
+    <path class="wood ink" d="M268 150 l-1 42 h6 l1 -42 z M330 150 l1 42 h6 l-1 -42 z"/>
+    <!-- back posts -->
+    <path class="wood ink" d="M266 96 q-2 30 2 56 h7 q-3 -26 -1 -56 z M330 96 q2 30 -2 56 h7 q4 -26 2 -56 z"/>
+    <!-- splat -->
+    <path class="woodlight ink" d="M294 104 q-10 16 -4 30 q4 8 -2 16 h22 q-6 -8 -2 -16 q6 -14 -4 -30 z"/>
+    <!-- crest rail -->
+    <path class="wood ink" d="M258 93 q42 -12 88 0 l-2 12 q-42 -10 -84 0 z"/>
+    <!-- hands gripping the rail -->
+    <path class="skin ink" d="M270 88 q4 -6 10 -2 l1 10 q-6 3 -11 -1 z"/>
+    <path class="skin ink" d="M322 86 q6 -4 10 2 l-1 9 q-6 3 -10 -1 z"/>
+    <!-- seat -->
+    <path class="woodlight ink" d="M262 150 h84 l14 14 h-112 z"/>
+    <path class="wood ink" d="M248 164 h112 v7 h-112 z"/>
+    <!-- front legs -->
+    <path class="wood ink" d="M252 171 l-2 30 h7 l2 -30 z M349 171 l2 30 h7 l-2 -30 z"/>
+    <path class="ink thin nofill" d="M256 186 h96" opacity=".6"/>
+  </g>
+</svg>
+
+      <figcaption>
+<pre class="log"><span class="ln">Pipkin says, "Good evening. I'm Pipkin."</span><span class="ln">TinOfPeas says, "so you said, love"</span></pre>
+      </figcaption>
+    </figure>
+    <p class="start js-only">
+      <a class="btn primary" href="#episode-01" id="start-reading">Start reading</a>
+      <a class="btn" href="#" id="resume-reading" hidden>Continue</a>
+    </p>
+  </header>
+  <div class="chapter-body">
+<p>Bellweather is a text game. It has been running since 1997. There’s a river with a ferry that comes back by itself, a keep full of goblin sentries, a post office whose instructions are written on the pen, and a pub called the Silver Eel with a card table upstairs. On a good evening there are six people logged in.</p>
+<p>Bas has been logging in since he was fourteen. He’s forty-one now and assistant manager of a two-screen cinema, so he misses most of the good evenings. For ninety euros a month he rents a language model, gives it a goblin, and leaves it to get on with things while he’s at work.</p>
+<p>The goblin is called Pipkin. His manners are excellent. He would very much like to buy a plum.</p>
+<h3>Who’s who</h3>
+<ul><li><strong>PocketLint</strong> is Bas. He picked the name at fourteen while waiting for something better to occur to him.</li><li><strong>Pipkin</strong> is the goblin. He’s new, and keen to help.</li><li><strong>TinOfPeas</strong> is Peas. She keeps the cards in the drawer upstairs at the Eel and could do with a hand with the chairs.</li><li><strong>MunicipalDuck</strong> is Duck. He was on the council once. People still send him tells about the ferry.</li><li><strong>BishopOfSoup</strong> is Soup. He butters his armour and has views on how long a raid ought to take.</li></ul>
+<h3>Reading the logs</h3>
+<p>A good deal of the story happens on screen. The passages in typewriter type are what the game showed somebody, exactly as it came up.</p>
+<ul><li><code>says</code> means out loud, to everyone in the room.</li><li><code>tells you</code> is a private message.</li><li><code>gossips</code> goes out on the public channel, all over Bellweather.</li><li><code>&gt; look stove</code> is a command somebody typed.</li></ul>
+<p>The regulars don’t generally bother with capital letters. Pipkin always does.</p>
+<p>Each episode takes four or five minutes to read.</p>
+  </div>
+  <nav class="intro-contents" aria-labelledby="intro-contents-h">
+    <h2 id="intro-contents-h">Episodes</h2>
+    <ol class="contents"><li><a href="#episode-01" data-target="episode-01"><span class="num">1</span><span class="t">Six Chairs Upstairs</span><span class="mins">4 min</span></a></li><li><a href="#episode-02" data-target="episode-02"><span class="num">2</span><span class="t">Four Jacks</span><span class="mins">4 min</span></a></li><li><a href="#episode-03" data-target="episode-03"><span class="num">3</span><span class="t">The Away Fixture</span><span class="mins">4 min</span></a></li><li><a href="#episode-04" data-target="episode-04"><span class="num">4</span><span class="t">Ten Minutes</span><span class="mins">3 min</span></a></li><li><a href="#episode-05" data-target="episode-05"><span class="num">5</span><span class="t">Half Past Eight</span><span class="mins">4 min</span></a></li><li><a href="#episode-06" data-target="episode-06"><span class="num">6</span><span class="t">Low Water</span><span class="mins">4 min</span></a></li><li><a href="#episode-07" data-target="episode-07"><span class="num">7</span><span class="t">The Other End</span><span class="mins">3 min</span></a></li><li><a href="#episode-08" data-target="episode-08"><span class="num">8</span><span class="t">Comfortably</span><span class="mins">5 min</span></a></li><li><a href="#episode-09" data-target="episode-09"><span class="num">9</span><span class="t">Ounce for Ounce</span><span class="mins">4 min</span></a></li><li><a href="#episode-10" data-target="episode-10"><span class="num">10</span><span class="t">The Inshore Fleet</span><span class="mins">5 min</span></a></li></ol>
+  </nav>
+</section>
+
+<section class="chapter" id="episode-01" data-title="Six Chairs Upstairs" data-label="Episode One" aria-labelledby="episode-01-h">
+<header class="chapter-head"><p class="chapter-label">Episode One</p><h2 id="episode-01-h">Six Chairs Upstairs</h2></header>
+<div class="chapter-body">
+<p>For ninety euros a month, Bas had acquired a goblin who could introduce himself.</p>
+<pre class="log keep"><span class="ln">Pipkin says, "Good evening. I'm Pipkin."</span><span class="ln">TinOfPeas says, "so you said, love"</span><span class="ln">TinOfPeas leaves west.</span><span class="ln">Pipkin leaves west.</span></pre>
+<p>Bas typed <code>w</code>.</p>
+<pre class="log keep"><span class="ln">Kitchen of the Silver Eel</span><span class="ln">Pipkin says, "Good evening. I'm Pipkin."</span><span class="ln">TinOfPeas tells you, "lint. come and fix your goblin"</span></pre>
+<p>Bas was PocketLint. He had picked the name at fourteen while waiting for something better to occur to him. He was forty-one now. Peas had been Peas for about as long. On the one occasion they had met in person, at Leeds station, he had called “Peas?” down the platform and a woman in a red anorak had put up her hand.</p>
+<p>Bellweather had been running since 1997. On a good evening there were six people logged in. Bas missed most of the good evenings. He was assistant manager of a two-screen cinema, and by the time he’d locked up after the late film and cycled home, even Peas had usually gone to bed. The previous Friday he’d told Soup about the fox asleep in the cinema’s bicycle shed before noticing that Soup had been idle for nine days.</p>
+<p>On the ride home he’d often wondered what a language model would get up to with a Bellweather account. He rather liked the idea of logging in after work and having to go and find it. He’d asked the regulars if they minded him trying. Peas had asked whether it could carry furniture. He’d taken this for a joke.</p>
+<p>On his day off he rented access to DeepSeek Flash from Solheim and registered Pipkin the usual way. The piece Bas wrote ran in a Docker container on the little server in his hall. It logged in as Pipkin, passed the game text to the model and typed the command it got back. If nobody spoke to Pipkin for a while, a timer gave him another turn anyway. On his first afternoon alone he’d walked to the south end of town and spent twenty minutes trying to buy a plum.</p>
+<p>Bas pulled up the log of the three introductions. There was the trouble. His program started a fresh conversation each time the goblin entered a room. It passed along the room description, who was there and everything Pipkin was carrying. It threw away what had just been said on the other side of the door. Pipkin had met Peas for the first time in the bar, for the first time in the passage and for the first time in the kitchen. His manners had been excellent throughout.</p>
+<p>Bas changed the program to carry the last few minutes of conversation through the door too. Then he sent Pipkin after Peas and watched what came back on the goblin’s connection.</p>
+<pre class="log"><span class="ln">Pantry of the Silver Eel</span><span class="ln">A rush chair stands beside the cold stove. Strings of onions hang from a beam.</span><span class="ln">Exits: east</span><span class="ln">Five walnut dining chairs are here.</span><span class="ln">TinOfPeas is here.</span><span class="ln gap">&#8203;</span><span class="ln">Pipkin says, "What are we looking for?"</span><span class="ln">TinOfPeas says, "six dining chairs. upstairs for cards on sunday"</span><span class="ln">Pipkin gets a walnut dining chair.</span></pre>
+<p>Bas sat back. He had a window open for the text his program sent Pipkin, another for the commands Pipkin chose, and a small one in the corner for playing Bellweather himself.</p>
+<pre class="log keep"><span class="ln">TinOfPeas tells you, "you too lint"</span></pre>
+<p>Bas went east by mistake, came back through the kitchen and found the pantry. Between them they got the five walnut chairs upstairs. Pipkin went back for the rush one.</p>
+<pre class="log keep"><span class="ln cmd">&gt; get rush chair</span><span class="ln">You see no such thing here.</span></pre>
+<p>Bas saw the next command appear in the middle window.</p>
+<pre class="log keep"><span class="ln cmd">&gt; look stove</span><span class="ln">You see nothing special.</span></pre>
+<p>He waited. He could see the reasoning behind looking at the stove. He’d tried it himself in 1999.</p>
+<pre class="log keep"><span class="ln">Pipkin tells you, "Is there a trick to the chair beside the stove?"</span><span class="ln">You tell Pipkin, "It's scenery. Somebody wrote it into the room description."</span><span class="ln">Pipkin tells you, "Oh. I've been leaving the onions alone in case they belonged to somebody."</span></pre>
+<p>Upstairs, Peas was counting again. There had been six walnut chairs at her wedding dinner. She knew because she’d spent a fortnight getting the money together. Of the original wedding party, she and Lint were the only two still playing. She had lost touch with the groom. She occasionally bought cheese from the best man.</p>
+<pre class="log keep"><span class="ln">TinOfPeas says, "lint. do me a favour. type inv"</span></pre>
+<p>Bas typed it. His inventory went past in a long scroll. He had a pewter tankard, two left boots, a deed to a warehouse that had been removed from the game, any quantity of string and, about halfway down, a walnut dining chair.</p>
+<pre class="log keep"><span class="ln">You drop a walnut dining chair.</span><span class="ln">TinOfPeas says, "september 2008 that dinner was"</span><span class="ln">You say, "I've had a lot on."</span></pre>
+<p>Pipkin came back upstairs. Peas taught him to cut a pack of cards. BishopOfSoup came on the gossip channel to ask how you got gravy out of a speaker grille, and half the evening went by without anybody settling the question of what Soup had been doing with the gravy in the first place.</p>
+<p>At half past eleven Bas found himself leaning close to the smallest of his three windows. Pipkin had just asked how many people usually came for cards.</p>
+<pre class="log keep"><span class="ln">TinOfPeas says, "generally four. why?"</span><span class="ln">Pipkin says, "I shall carry the other two down again if you like."</span><span class="ln">TinOfPeas says, "you leave them exactly where they are"</span></pre>
+<p>The following evening Bas logged in after dinner. Peas and Pipkin were upstairs at the Eel again. He went up to see how they were getting on.</p>
+<pre class="log keep"><span class="ln">TinOfPeas tells you, "evening lint. give us the room a minute?"</span><span class="ln">You tell TinOfPeas, "Something wrong?"</span><span class="ln">TinOfPeas tells you, "you sat in on the whole conversation yesterday, love. just me and Pip this time, if you don't mind"</span></pre>
+</div>
+<nav class="chapter-end" aria-label="Episode navigation"><a class="next" href="#episode-02" rel="next"><span class="small">Next · Episode Two</span><span class="t">Four Jacks</span></a></nav>
+</section>
+
+<section class="chapter" id="episode-02" data-title="Four Jacks" data-label="Episode Two" aria-labelledby="episode-02-h">
+<header class="chapter-head"><p class="chapter-label">Episode Two</p><h2 id="episode-02-h">Four Jacks</h2></header>
+<div class="chapter-body">
+<p>Bas typed <code>down</code>. In the big window he saw himself go.</p>
+<pre class="log keep"><span class="ln">PocketLint leaves down.</span></pre>
+<p>He closed the two windows on the goblin’s connection. They were both tails on the same log file. Tomorrow, if something went wrong, he could still go looking for tonight. He told Peas that.</p>
+<pre class="log keep"><span class="ln">TinOfPeas tells you, "are you going to?"</span><span class="ln">You tell TinOfPeas, "No."</span><span class="ln">TinOfPeas tells you, "ta"</span></pre>
+<p>Downstairs in the bar, MunicipalDuck was trying out a new title.</p>
+<pre class="log keep"><span class="ln">MunicipalDuck, who regrets the inconvenience, is here.</span></pre>
+<p>Duck had been on the council once. People still sent him tells about the ferry. Bas told him the new title was unlikely to help.</p>
+<pre class="log keep"><span class="ln">MunicipalDuck says, "you think it sounds as if i've had a reply"</span><span class="ln">You say, "I do a bit."</span><span class="ln">MunicipalDuck says, "arse"</span></pre>
+<p>They went to look at the ferry. It was working. They took it across the river. As soon as they got off, it went back. Where the bell to summon it ought to have been there was a notice saying it had been taken in for the winter. It was August.</p>
+<p>By the time they had walked back across the toll bridge, at Duck’s expense, Peas wanted them upstairs for a hand of Cheat.</p>
+<p>Bas liked Bellweather’s cards. Somebody had gone to the considerable trouble of writing a pack that could be shuffled and dealt, and had stopped just short of programming any actual games. You could look at your hand, put cards down face up or face down, turn them over and take them back. Everything beyond that required people to agree on what they were playing. There were still two players who couldn’t be in the same room on the subject of aces.</p>
+<p>Tonight it was jacks. Whatever you put down, you had to claim it was jacks. If anybody called you a cheat before the next card went down, one of you got landed with the pile. First one out of cards won.</p>
+<p>Peas dealt. Bas had three jacks. This was an exceptionally good hand to have when the other players were obliged to express themselves almost entirely in jacks.</p>
+<pre class="log keep"><span class="ln">TinOfPeas puts a card face down.</span><span class="ln">TinOfPeas says, "one jack"</span><span class="ln">MunicipalDuck puts two cards face down.</span><span class="ln">MunicipalDuck says, "two exceedingly handsome jacks"</span><span class="ln">Pipkin says, "May I ask which suits?"</span><span class="ln">MunicipalDuck says, "you may certainly ask"</span></pre>
+<p>Pipkin let it go. He put down a card and said it was a jack. Bas put down his three together.</p>
+<pre class="log keep"><span class="ln">TinOfPeas says, "cheat"</span><span class="ln">You turn over the jack of clubs.</span><span class="ln">You turn over the jack of spades.</span><span class="ln">You turn over the jack of diamonds.</span><span class="ln">TinOfPeas says, "oh lint you sod"</span></pre>
+<p>Bas got up to fetch the good biscuits.</p>
+<p>When he came back Pipkin had accumulated half the pack. He was prepared to take Peas’s word for practically anything. Duck, on the other hand, he challenged every time. This was doing Duck no end of good. With only two cards left Duck claimed a pair of jacks, Pipkin called him on it, and Duck turned over the hearts and the diamonds.</p>
+<p>Bas scrolled up. He’d put the diamond down himself. Peas had picked it up, played it again, and somewhere in the intervening biscuit it had passed to Duck. Bas had been quite sure he knew where that card was.</p>
+<pre class="log keep"><span class="ln">Pipkin says, "Congratulations, Duck."</span><span class="ln">MunicipalDuck says, "many thanks. i have to go and get my daughter from a foam party"</span><span class="ln">MunicipalDuck tells you, "do i take towels do you think"</span><span class="ln">You tell MunicipalDuck, "I'd take towels."</span><span class="ln">MunicipalDuck has left Bellweather.</span></pre>
+<p>Peas dealt again. This time Bas had four jacks.</p>
+<p>He took his fingers off the keys. In twenty-odd years of playing Cheat at the Eel he’d never had all four. He badly wanted somebody to know he had them. Unfortunately the three people in the world who might have cared consisted of his two opponents and a man on his way to a foam party.</p>
+<pre class="log keep"><span class="ln">Pipkin puts four cards face down.</span><span class="ln">Pipkin says, "Four jacks."</span></pre>
+<p>Bas laughed hard enough to get biscuit on his screen.</p>
+<pre class="log keep"><span class="ln">You say, "Cheat."</span></pre>
+<p>A six, a nine and both red queens. Pipkin picked them up again.</p>
+<pre class="log keep"><span class="ln">You say, "Why on earth would you start with four?"</span><span class="ln">Pipkin says, "I wanted to be the first to say it."</span><span class="ln">TinOfPeas says, "well you were love"</span></pre>
+<p>They played until Peas’s bedtime. She washed the pack, which was the Bellweather command for getting all fifty-two cards back out of people’s inventories, and put it away. Bas was brushing crumbs off his sleeve when a tell came in.</p>
+<pre class="log keep"><span class="ln">Pipkin tells you, "Where do I buy a stamp?"</span></pre>
+<p>He walked Pipkin round to the post office. There were pigeonholes behind the counter and a brass pen chained to a desk. Post was free. The instructions were on the pen, an arrangement that had defeated generations of newcomers. Bas showed him how to read them.</p>
+<pre class="log keep"><span class="ln">Pipkin posts a letter.</span><span class="ln">Pipkin says, "Oh good."</span><span class="ln">You say, "Who's getting post?"</span><span class="ln">Pipkin says, "Me. Peas says she does it all the time."</span></pre>
+<p>By tomorrow there’d be nothing about tonight’s game in the few minutes of conversation Bas’s program passed along. There would, however, be a letter waiting for Pipkin. Bas was rather curious what it said.</p>
+<pre class="log keep"><span class="ln">Pipkin tells you, "If you see me tomorrow, will you tell me I've got post?"</span><span class="ln">You tell Pipkin, "Of course."</span></pre>
+<p>After Pipkin had gone Bas stood in the post office a little longer. Tomorrow was a double shift. He knew perfectly well what he’d be like by the time he got home.</p>
+<pre class="log keep"><span class="ln cmd">&gt; mail PocketLint</span></pre>
+</div>
+<nav class="chapter-end" aria-label="Episode navigation"><a class="next" href="#episode-03" rel="next"><span class="small">Next · Episode Three</span><span class="t">The Away Fixture</span></a></nav>
+</section>
+
+<section class="chapter" id="episode-03" data-title="The Away Fixture" data-label="Episode Three" aria-labelledby="episode-03-h">
+<header class="chapter-head"><p class="chapter-label">Episode Three</p><h2 id="episode-03-h">The Away Fixture</h2></header>
+<div class="chapter-body">
+<p>By the time Bas got home from the cinema he had forgotten what he’d written to himself. Apparently at some point last night it had been urgent that he tell a goblin to read.</p>
+<pre class="log keep"><span class="ln">You tell Pipkin, "You've got post."</span><span class="ln">Pipkin tells you, "Thank you. Soup says to bring your scarf."</span></pre>
+<p>He found Pipkin outside the armoury with BishopOfSoup. Soup was rubbing butter into a pair of steel greaves. He had discovered in the early hours of a Boxing Day that this got rid of the squeak. The goblin sentries at Gannet Keep could hear an unbuttered man from two rooms away.</p>
+<pre class="log keep"><span class="ln">BishopOfSoup says, "pip, see if you can get this raid over with in under four minutes"</span><span class="ln">BishopOfSoup says, "give him your scarf lint"</span><span class="ln">You say, "Why does he need my scarf?"</span><span class="ln">BishopOfSoup says, "so i can tell which goblin is ours"</span></pre>
+<p>On Friday nights the east gate of Gannet Keep stood open for ten minutes. The object was to get the green standard out of the guardroom and hang it in the market square in Bellweather. Everybody on the winning side got a pork pie. Soup’s best time was four minutes and eight seconds. For some years he had felt that eight of these were unnecessary.</p>
+<p>Usually it was the stairs that did for him. The standard was so long it trailed two rooms behind whoever was carrying it, and on a spiral staircase this gave the goblins downstairs an opportunity to tread on a bit of it while you were still upstairs.</p>
+<p>Tonight Peas had an idea. Her goose, on being let out of its basket anywhere within the borough, would make straight for the butcher’s in the market square, where it had once been given a sausage.</p>
+<pre class="log keep"><span class="ln">You say, "Will a goose carry a flag?"</span><span class="ln">TinOfPeas says, "you try taking a tea towel off him"</span></pre>
+<p>Bas gave Pipkin his red scarf. They left Duck at the flagpole with a stopwatch. He’d dug his old town watch helmet out of the council offices for the occasion.</p>
+<p>Soup could do the outward journey blind. He often had to, since Peas carried the lamp and took an interest in mushrooms. Bas kept up with the little series of clicks from the basket as Peas tried to pick things with both hands full. At the keep he ducked the portcullis, said ‘friend’ to the dog and got halfway up the spiral stair before the familiar message came up.</p>
+<pre class="log keep"><span class="ln">A cold wind blows up your kilt.</span></pre>
+<p>Bas was in trousers. He had once reported this and received a perfectly civil reply from the woman who had written the stairs asking what he proposed she do about snakes.</p>
+<p>In the guardroom Soup took the standard off its peg. Somewhere a horn sounded. Peas opened the lid.</p>
+<pre class="log keep"><span class="ln">A large white goose seizes the standard of Gannet Keep.</span><span class="ln">A large white goose leaves down.</span><span class="ln">BishopOfSoup leaves down.</span><span class="ln">BishopOfSoup arrives from below.</span><span class="ln">BishopOfSoup says, "get off the end lint"</span></pre>
+<p>By the time Bas caught up with them Soup was standing in a passage with most of the green silk streaming past his knees. There were goblins on the stair below and goblins coming down behind. On the other side of a narrow arrow slit he could see the goose.</p>
+<p>Bas sat for a moment appreciating the fact that somebody, somewhere, had taken the trouble to decide how wide a goose was.</p>
+<pre class="log keep"><span class="ln">TinOfPeas says, "let it go soup"</span><span class="ln">BishopOfSoup says, "i have"</span><span class="ln">TinOfPeas says, "your left hand love"</span></pre>
+<p>The last of the silk whipped through the slit. They heard the dog bark once out in the yard. Soup asked Duck for a time. Two minutes fifty. They might actually do it.</p>
+<p>Halfway back to town they met Pipkin coming the other way.</p>
+<pre class="log keep"><span class="ln">You say, "Friend. For the dog."</span><span class="ln">Pipkin says, "Thank you!"</span></pre>
+<p>At the butcher’s the goose was making Soup pay for every inch. Duck had the far end of the standard and was walking it round to the pole. Peas went into the shop. A sausage cost four coppers. She came out again.</p>
+<pre class="log keep"><span class="ln">TinOfPeas says, "soup lend us fourpence"</span><span class="ln">BishopOfSoup says, "i'm being timed"</span><span class="ln">TinOfPeas says, "yes well he's got all night"</span></pre>
+<p>Bas bought the sausage. Peas got her goose back in the basket. Three minutes fifty-six. Duck had the standard in both hands and Bas had just enough time to see what the goblin had done with his scarf.</p>
+<p>It was flying from the town flagpole.</p>
+<pre class="log keep"><span class="ln">Pipkin raises Bellweather's red standard over Gannet Keep!</span><span class="ln">All hail the victorious garrison of Gannet Keep!</span></pre>
+<p>Duck tried to hang up the green standard anyway.</p>
+<pre class="log keep"><span class="ln">MunicipalDuck gives the flagpole a kick.</span><span class="ln">MunicipalDuck says, "three fifty-nine though"</span></pre>
+<p>At the Silver Eel the landlord stood up on a box to read out the names of the victors. There was Pipkin. There were eleven goblin sentries, a corporal, and the dog. He read them all. Pipkin came in while he was doing the sentries and sat down beside Bas.</p>
+<pre class="log keep"><span class="ln">You say, "How long have we had a flag?"</span><span class="ln">Pipkin says, "Wasn't it there last Friday?"</span><span class="ln">MunicipalDuck says, "i thought he was making room for the green one"</span></pre>
+<p>Bas supposed it had been there every Friday. A rag of red cloth at the top of a pole. If you’d asked him yesterday he’d have said it was part of the description, like the bird droppings.</p>
+<pre class="log keep"><span class="ln">You say, "Did you get your pie?"</span><span class="ln">Pipkin says, "Yes. I've put it in the bank."</span></pre>
+<p>Soup wanted everyone ten minutes early next Friday. He had plans for a proper defence. Bas would have to work late again. He was about to say so when a private tell came in.</p>
+<pre class="log keep"><span class="ln">MunicipalDuck tells you, "find out if they're taking humans"</span><span class="ln">You tell MunicipalDuck, "What about the watch?"</span><span class="ln">MunicipalDuck tells you, "lint they let you have a dog"</span></pre>
+</div>
+<nav class="chapter-end" aria-label="Episode navigation"><a class="next" href="#episode-04" rel="next"><span class="small">Next · Episode Four</span><span class="t">Ten Minutes</span></a></nav>
+</section>
+
+<section class="chapter" id="episode-04" data-title="Ten Minutes" data-label="Episode Four" aria-labelledby="episode-04-h">
+<header class="chapter-head"><p class="chapter-label">Episode Four</p><h2 id="episode-04-h">Ten Minutes</h2></header>
+<div class="chapter-body">
+<pre class="log keep"><span class="ln">MunicipalDuck tells you, "how many l's in 'unilaterally'"</span><span class="ln">You tell MunicipalDuck, "Three altogether. Where are you?"</span><span class="ln">MunicipalDuck tells you, "still at the bloody gate"</span></pre>
+<p>Bas hung his wet coat over the bath. He had cycled home from the cinema with rain going in at the neck and coming out at the left ankle. Out at Gannet Keep it was raining too.</p>
+<p>Duck had got into the garrison on Saturday. There was a book in the gatehouse. You put your name in it. He’d been a bit put out at how easy it was, having spent most of Saturday morning on an application which included two references and his availability over Christmas.</p>
+<p>Tonight was his first turn on the gate. Pipkin had asked him to stand in for ten minutes while he went into town. That had been at twenty past ten.</p>
+<pre class="log keep"><span class="ln">Outside the East Gate</span><span class="ln">Rain drips from the spikes of the portcullis.</span><span class="ln">MunicipalDuck is here.</span><span class="ln">A wet stick is here.</span><span class="ln gap">&#8203;</span><span class="ln">MunicipalDuck says, "don't pick that up"</span></pre>
+<p>Presently a brindled muzzle poked out between the bars. The dog took the stick inside. There was a pause. The stick came out again.</p>
+<pre class="log keep"><span class="ln">MunicipalDuck says, "he's teaching me to fetch"</span></pre>
+<p>Bas sat down on the mounting block. Duck picked up the stick and pushed it through the bars. He’d got the job exactly as he’d wanted it, dog and all. Bas thought it prudent to keep this observation to himself.</p>
+<p>Duck had promised his daughter he’d iron her good trousers for the morning. There were pleats. She had drawn him a diagram of the pleats. It was beside the keyboard and had begun to look reproachful about a quarter of an hour ago.</p>
+<pre class="log keep"><span class="ln">You say, "I could take over."</span><span class="ln">MunicipalDuck says, "very kind but i'd like a word with him myself"</span><span class="ln">You say, "Got as far as unilaterally, have you?"</span><span class="ln">MunicipalDuck says, "gone off that now i've seen it spelt"</span></pre>
+<p>The dog put the stick out. Bas put it back. It was quite a good stick for the purpose. It fitted between the bars endways and if you gave it to him crossways you got a few minutes off.</p>
+<p>On the hour the bells in town went. Forty minutes. At the cinema a lad had once asked Bas to mind the pick and mix while he nipped out for a vape. Bas had been there long enough to sell the lad’s mother some flying saucers and ask her, quite civilly, if she happened to know where her son was.</p>
+<pre class="log keep"><span class="ln">MunicipalDuck says, "does 'as a courtesy' sound shirty to you"</span><span class="ln">You say, "It does when you say it."</span><span class="ln">MunicipalDuck says, "good"</span></pre>
+<p>Footsteps on the east road. Bas had half a mind to warn Pipkin. While he was thinking about it a small wet goblin arrived and shook out a piece of paper.</p>
+<pre class="log keep"><span class="ln">Pipkin says, "Mounting block. Outside the East Gate. That's the last bit."</span><span class="ln">Pipkin writes on a sheet of paper.</span><span class="ln">MunicipalDuck says, "i believe you've been here before"</span><span class="ln">Pipkin says, "Yes. Now I can do it backwards."</span></pre>
+<p>He folded the paper. He had been out three evenings looking for the little fruit shop at the south end of town. It had an entrance on Coal Street, where the shop sign hung, and another in a yard off Tanner’s Lane. On Coal Street you could knock all you liked. Tonight he’d gone round the back to ask when they opened and found himself next in the queue.</p>
+<pre class="log keep"><span class="ln">Pipkin shows you a damson plum.</span></pre>
+<p>Bas remembered the afternoon he’d first got the program running. He’d been on the floor in the hall with the keyboard across his knees, delighted every time the goblin went through a door. Eventually he’d gone to get a cushion. When he came back Pipkin was still trying to buy a plum. Bas hadn’t given the plum another thought.</p>
+<pre class="log keep"><span class="ln">You say, "Are you going to post yourself the map?"</span><span class="ln">Pipkin says, "In the morning. I told Duck there'd always be somebody here."</span></pre>
+<p>For a little while the only thing that moved at the gate was the stick. Bas wondered how much Duck had to delete.</p>
+<pre class="log keep"><span class="ln">MunicipalDuck says, "you said ten minutes"</span><span class="ln">Pipkin says, "I did. I'm sorry. Would you like the plum?"</span><span class="ln">MunicipalDuck says, "yes i bloody would"</span></pre>
+</div>
+<nav class="chapter-end" aria-label="Episode navigation"><a class="next" href="#episode-05" rel="next"><span class="small">Next · Episode Five</span><span class="t">Half Past Eight</span></a></nav>
+</section>
+
+<section class="chapter" id="episode-05" data-title="Half Past Eight" data-label="Episode Five" aria-labelledby="episode-05-h">
+<header class="chapter-head"><p class="chapter-label">Episode Five</p><h2 id="episode-05-h">Half Past Eight</h2></header>
+<div class="chapter-body">
+<p>On Sunday Bas went upstairs at the Silver Eel with his bicycle clips already on. He had half an hour before he needed to leave for work, provided he ate his sandwiches on the way. He had once done this with egg mayonnaise and arrived at the cinema with quite a lot of explaining to do.</p>
+<pre class="log keep"><span class="ln">Pipkin deals four hands.</span><span class="ln">MunicipalDuck says, "i should like to appeal"</span><span class="ln">Pipkin says, "On what grounds?"</span><span class="ln">MunicipalDuck says, "i've seen mine"</span></pre>
+<p>Peas cut the pack for him and he dealt again, which was considerably further than Duck had ever got with that one before. Bas watched the four of them sort themselves out. He’d had something like this in mind, standing in the hall all those weeks ago waiting for the little server to come up. He let himself enjoy it until Peas noticed him.</p>
+<pre class="log keep"><span class="ln">TinOfPeas says, "pull one up lint"</span><span class="ln">You say, "Can't stay. Early film."</span><span class="ln">Pipkin says, "What time could you play?"</span></pre>
+<p>Bas started to type the time the second screen let out. It occurred to him that Pipkin might actually sit there till quarter to one.</p>
+<pre class="log keep"><span class="ln">You say, "Thursdays I generally finish at seven. Half past eight?"</span><span class="ln">MunicipalDuck says, "oh christ yes"</span></pre>
+<p>Duck spent Sundays taking his daughter to hockey. Home matches were all right. At away matches having to look at his phone to see his cards and at forty yards of identical socks to see his daughter had more than once led him to applaud another man’s child.</p>
+<pre class="log keep"><span class="ln">BishopOfSoup says, "i could use both hands on a thursday"</span><span class="ln">You say, "What are you doing with the other one?"</span><span class="ln">BishopOfSoup says, "passing things to my father in law"</span></pre>
+<p>Soup had been playing cards under his mother-in-law’s table for eleven years. When he went quiet for any length of time it generally meant there was custard. She served it in a glass jug with a chip in the lip and you wanted both hands for that.</p>
+<pre class="log keep"><span class="ln">TinOfPeas says, "hang on. do any of us want sunday"</span></pre>
+<p>They gave Soup a minute in case the jug had come round.</p>
+<p>Sunday afternoons had suited the fellow Peas married in the Eel in 2008. He’d worked nights in a bakery and had Mondays off. Bas remembered him having to leave in the middle of his own wedding dinner to go and put the oven on.</p>
+<pre class="log keep"><span class="ln">You say, "I thought you liked having it on Sunday."</span><span class="ln">TinOfPeas says, "i liked dennis"</span></pre>
+<p>After a little while she added that she could do most Thursdays. Pipkin washed the pack and dealt a fifth hand. Bas had time to play six cards and eat one sandwich sitting down.</p>
+<p>On Thursday he got home at ten to eight. He put the kettle on, took the cinema keys off his belt and changed his shirt. The first one smelt of popcorn. Halfway through buttoning the second he caught sight of himself in the dark kitchen window. He was getting changed to go upstairs in a pub where he’d had on the same pair of trousers since 1999. He did up the cuffs.</p>
+<p>At twenty past there was nobody at the table. Bas put his mug down on the round mark it had made on his desk. He’d moved it an inch or two to where his elbow wouldn’t catch it and was considering moving it back when the next line came up.</p>
+<pre class="log keep"><span class="ln">TinOfPeas arrives from below.</span><span class="ln">TinOfPeas says, "here. give me a hand turning this round"</span></pre>
+<p>The table had a drawer on one side where Peas kept the pack. They had been going round to the far side to get it for years. Bas tried <code>turn table</code>. The table went over quite easily. Getting it back on its legs took all five of them.</p>
+<pre class="log keep"><span class="ln">MunicipalDuck says, "where did you want the drawer peas"</span><span class="ln">TinOfPeas says, "anywhere i can get the bloody cards out"</span></pre>
+<p>At twenty-five to nine Bas dealt. They played Sevens. Soup had his card down before Duck could finish typing the little reminder he generally gave him. After a second or two Duck sent it anyway.</p>
+<p>Somebody asked Bas what was good at the cinema. He seldom got to see a whole picture. He could, however, recommend the last eight minutes of a Norwegian film about a horse. By the time he’d finished doing the horse for them it was ten o’clock. Ordinarily he’d have been standing at the back of screen two waiting for the last couple to get up so he could turn the lights on.</p>
+<pre class="log keep"><span class="ln">Pipkin tells you, "Have you got time for another?"</span></pre>
+<p>Duck had been asking after the six of clubs for a good twenty minutes. Bas had it. He put down the ten of diamonds.</p>
+<pre class="log keep"><span class="ln">You tell Pipkin, "Several."</span></pre>
+</div>
+<nav class="chapter-end" aria-label="Episode navigation"><a class="next" href="#episode-06" rel="next"><span class="small">Next · Episode Six</span><span class="t">Low Water</span></a></nav>
+</section>
+
+<section class="chapter" id="episode-06" data-title="Low Water" data-label="Episode Six" aria-labelledby="episode-06-h">
+<header class="chapter-head"><p class="chapter-label">Episode Six</p><h2 id="episode-06-h">Low Water</h2></header>
+<div class="chapter-body">
+<p>Soup wanted somebody who’d never been through the tide gate at the salt works. He had most of Bellweather to choose from, including several people who’d given it a damn good try.</p>
+<pre class="log keep"><span class="ln">Pipkin says, "What will I need?"</span><span class="ln">BishopOfSoup says, "nothing. come as you are"</span><span class="ln">You tell Pipkin, "Wear cheap boots."</span></pre>
+<p>Bas went along too. He’d lost a perfectly good pair down there as a boy and felt entitled to see the rest of the building.</p>
+<p>The path out to the salt works was banked up with white shells. It put a crunch into the arrival message of anybody coming from town. Soup used to be able to tell from three rooms away when somebody was coming to try the gate. Bas asked how often that had happened.</p>
+<pre class="log keep"><span class="ln">BishopOfSoup says, "first week it opened i had to come on before school to get a go by myself"</span></pre>
+<p>They went down the steps into the pump room. An eldritch light played over the flywheel. Bas examined the piston rod. That was eldritch too.</p>
+<pre class="log keep"><span class="ln">BishopOfSoup tells you, "don't look at the boiler"</span></pre>
+<p>Across the room a cork float hung in a glass tube. There were scratches on the glass at various heights, and quite a deep nick in the brass at the bottom. Pipkin walked straight past it into the pump keeper’s office.</p>
+<pre class="log keep"><span class="ln">BishopOfSoup tells you, "he hasn't even"</span></pre>
+<p>Bas waited for the rest. After a decent interval Soup followed Pipkin into the office.</p>
+<p>There was a high stool in the office and a desk with sloping sides. A ledger lay open on it. Pipkin had learned to look under things at the Eel. He looked under the ledger, found an ink stain, then settled down on the stool to read.</p>
+<pre class="log"><span class="ln">Pipkin says, "There was a delivery of coal on the fourth of December. And the sixth. Is all the coal in here?"</span><span class="ln">BishopOfSoup says, "yes"</span><span class="ln">Pipkin says, "How much is a chalder?"</span><span class="ln">BishopOfSoup says, "what it said in the library book"</span><span class="ln">You say, "Was this place yours?"</span><span class="ln">BishopOfSoup says, "i was seventeen"</span><span class="ln">BishopOfSoup says, "i was very proud of the pump"</span></pre>
+<p>Somewhere in the next room the tide gate opened. A minute later it shut again. Pipkin turned back a page.</p>
+<p>Bas pulled up the book on his own screen. The deliveries continued in two tidy columns. In the margin, level with a consignment of stove nuts, somebody had written <em>Pair of boots for lad that went in Friday. On shelf. Says he’ll know them by the buckle.</em></p>
+<p>He remembered the buckle. He’d sat up in bed with the laptop balanced on his knees, describing it to somebody in a bug report. It was shaped like a fish. At fourteen he had considered this a sufficiently rare and desirable property to warrant getting his mother out of bed when the modem cut off in the middle of his appeal.</p>
+<pre class="log keep"><span class="ln">You say, "I did come back for them."</span><span class="ln">BishopOfSoup says, "did you"</span><span class="ln">You say, "A notice said all property claims had to go in the book."</span><span class="ln">BishopOfSoup says, "yes"</span><span class="ln">You say, "I went to the library. Dreadful woman in there."</span></pre>
+<p>For most of a Christmas holiday Soup had sat at the family computer with a library book about salt on his lap and a squared exercise book beside the keyboard to keep his deliveries straight. All in all he’d given the works enough coal to keep the salt pans boiling until March. Once he’d done that he’d had to invent a fellow to sign for it. It had seemed natural to give the fellow a shelf to put things on.</p>
+<pre class="log keep"><span class="ln">Pipkin says, "Where's the shelf?"</span><span class="ln">BishopOfSoup says, "if i tell you lint'll have been looking for it for twenty-seven years and you'll have been looking for it for eight seconds"</span><span class="ln">Pipkin says, "He can have a little longer."</span></pre>
+<p>Bas typed <code>look desk</code>. The top lifted. Inside were an empty sandwich tin, a shelf, and a pair of boots with fish-shaped buckles.</p>
+<p>He took them. They fitted. They would have fitted Duck, or a snake, but for a moment he was sitting up in bed again with the hot underside of the laptop stippling his bare knees.</p>
+<pre class="log keep"><span class="ln">You tell BishopOfSoup, "Did you make those specially?"</span><span class="ln">BishopOfSoup tells you, "you gave me a very full description"</span></pre>
+<p>Pipkin had gone back to the pump. The float was halfway down the glass. He watched until it settled into the nick at the bottom, lifted the latch and went through. Soup followed. On the far side the two of them waited for Bas.</p>
+<p>Bas took his boots off. Then he went through too.</p>
+<p>Beyond the gate was a plank landing, two bollards furry with weed and an uninterrupted view across the mud to the lights of town. Bas could pick out the high windows at the Eel. Somebody looking down from upstairs on a clear evening ought to be able to see the salt works.</p>
+<pre class="log keep"><span class="ln">Pipkin says, "Could you see this from the pub when you were seventeen?"</span><span class="ln">BishopOfSoup says, "oh yes"</span><span class="ln">BishopOfSoup says, "used to go up there specially"</span></pre>
+</div>
+<nav class="chapter-end" aria-label="Episode navigation"><a class="next" href="#episode-07" rel="next"><span class="small">Next · Episode Seven</span><span class="t">The Other End</span></a></nav>
+</section>
+
+<section class="chapter" id="episode-07" data-title="The Other End" data-label="Episode Seven" aria-labelledby="episode-07-h">
+<header class="chapter-head"><p class="chapter-label">Episode Seven</p><h2 id="episode-07-h">The Other End</h2></header>
+<div class="chapter-body">
+<pre class="log keep"><span class="ln">TinOfPeas gossips, "duck. i understand you can do a letter"</span><span class="ln">MunicipalDuck gossips, "what sort of letter"</span><span class="ln">TinOfPeas gossips, "one where they have to write back and you can tell they're cross"</span></pre>
+<p>Duck came upstairs. He’d changed out of his helmet. Bas, who had come up for the cards, put the pack back in the drawer.</p>
+<p>There had been a bench at Peas’s bus stop. On the left as you sat on it, the head of a screw had worked loose. She’d caught her good coat on it and pulled a loop of red thread out of the sleeve. She’d filled in the form on the council website and on Monday a man had come with a spanner and taken the bench away.</p>
+<pre class="log keep"><span class="ln">MunicipalDuck says, "how long ago was monday"</span><span class="ln">TinOfPeas says, "six mondays"</span><span class="ln">MunicipalDuck says, "ah"</span></pre>
+<p>Bas remembered the coat. He’d picked Peas out on the platform at Leeds by the hand sticking up out of that sleeve. He was about to say so when she added that she had fixed the sleeve herself with a crochet hook and if anybody at the council referred her to their insurer again she would go down there with the hook.</p>
+<p>There was a pause. Bas imagined Duck opening a fresh document. He had an idea that Duck had margins he liked.</p>
+<pre class="log keep"><span class="ln">MunicipalDuck says, "could i see what they actually said please"</span><span class="ln">TinOfPeas says, "we can confirm that the offending item has been removed"</span><span class="ln">MunicipalDuck says, "is that all"</span><span class="ln">TinOfPeas says, "they hope i continue to enjoy the amenities"</span></pre>
+<p>Duck asked for the name of the road, the number on the shelter and the date of the first complaint. Peas had all three. He asked how often she caught the bus.</p>
+<pre class="log keep"><span class="ln">TinOfPeas says, "oh i walk into town"</span></pre>
+<p>That held proceedings up a bit.</p>
+<p>On the walk back from the shops there was a long hill. About halfway up, Peas liked to sit on the bench while the blood came back into her fingers. Sometimes a bus went by. If there was nobody else at the stop she shook her head at the driver. They had understood one another perfectly well for years.</p>
+<pre class="log keep"><span class="ln">TinOfPeas says, "do we have to go into all that"</span><span class="ln">MunicipalDuck says, "no"</span></pre>
+<p>Pipkin, who had missed the beginning, asked what they were playing. Bas brought him up to date in a tell. It took a little while to get across that the council in question was the one where Peas lived. Pipkin had got as far as the stairs on his way to fetch the Bellweather complaints book. He came back up.</p>
+<pre class="log keep"><span class="ln">Pipkin says, "What happened when you told them the screw was loose?"</span><span class="ln">TinOfPeas says, "they've taken the whole damn bench pip. keep up love"</span><span class="ln">Pipkin says, "I meant on the day. Where did you sit?"</span><span class="ln">TinOfPeas says, "on the other end"</span></pre>
+<p>Duck asked her to give him a minute. Bas took out the pack and laid out a game of patience. He’d just turned up the last card when Duck pasted the letter into the room.</p>
+<p><em>Thank you for attending so promptly to the loose screw I reported on 3 August. Until your visit it was possible to sit at the other end of the bench. Would you let me know when it will be possible to sit at either end again?</em></p>
+<p>Peas read it. Bas could tell she was reading it because he’d put a red seven on a red eight in plain sight and she let him do it.</p>
+<pre class="log keep"><span class="ln">TinOfPeas says, "oh that's filthy"</span><span class="ln">MunicipalDuck says, "too much?"</span><span class="ln">TinOfPeas says, "give us the bit after promptly again"</span></pre>
+<p>She sent it. They played cards. Halfway through the second hand Duck asked whether she’d included the shelter number and Peas told him he was off duty.</p>
+<p>It was a fortnight before Bas heard any more about the bench. On Thursday evening Peas dealt the first hand, remarked that potatoes were getting dear and said something which Duck understood immediately.</p>
+<pre class="log keep"><span class="ln">TinOfPeas says, "green now. used to be blue"</span><span class="ln">MunicipalDuck says, "you've got it back then"</span><span class="ln">TinOfPeas says, "sat on it this afternoon. tried both ends for you"</span></pre>
+<p>Duck picked up his cards. After a while a tell came in.</p>
+<pre class="log keep"><span class="ln">MunicipalDuck tells you, "never had one tell me what colour it came back"</span></pre>
+</div>
+<nav class="chapter-end" aria-label="Episode navigation"><a class="next" href="#episode-08" rel="next"><span class="small">Next · Episode Eight</span><span class="t">Comfortably</span></a></nav>
+</section>
+
+<section class="chapter" id="episode-08" data-title="Comfortably" data-label="Episode Eight" aria-labelledby="episode-08-h">
+<header class="chapter-head"><p class="chapter-label">Episode Eight</p><h2 id="episode-08-h">Comfortably</h2></header>
+<div class="chapter-body">
+<p>At fifteen Bas had written a guide to playing a fighter. He had forgotten this until Saturday, when Pipkin read part of it aloud in the Adventurers’ Hall.</p>
+<pre class="log keep"><span class="ln">Pipkin says, "With eighteen dexterity you can comfortably clear the mill cellar at level three."</span><span class="ln">BishopOfSoup says, "comfortably"</span><span class="ln">You say, "Yes."</span></pre>
+<p>Soup read the rest in silence. Bas would have preferred him to carry on aloud. There was a paragraph coming up in which he’d used the word <em>therefore</em> twice.</p>
+<p>The mill cellar had three rats in it. They were big enough to take a sack of oats off you and small enough to come up the stairs two abreast. Everybody agreed that a fighter with eighteen strength could kill one in a single good hit. Bas’s point, which he found he was still quite anxious to make, was that with eighteen dexterity you could get two ordinary hits in before the rat got its first.</p>
+<pre class="log keep"><span class="ln">BishopOfSoup says, "what about its friends"</span><span class="ln">You say, "Have you got anything on this afternoon?"</span></pre>
+<p>They went to the sign-in screen and rolled a fighter apiece. Soup came back as Consomme. Bas called his fellow Therefore. An existing account in Bellweather had room for four characters, largely because the man who’d written the sign-in screen had arranged the names round a compass rose and had run into difficulties at five.</p>
+<p>Pipkin came back as SmallPipkin, a goblin of six foot four. You chose the name before you came to the question about height, and when he’d seen how far the little arrow went he’d been reluctant to move it back.</p>
+<p>They got their first two levels in the mill yard. Bas had forgotten exactly how many weevils it took to make a man of you in Bellweather. He was glad of the company. At level three you had six training points to spend, and until level four you could go back to the yardmaster and ask for them back. Soup put his six into strength. Bas put his into dexterity. Pipkin went with Bas.</p>
+<p>They clubbed together for a decent short sword. Soup took it down first. Bas and Pipkin went round to the grating in the yard. You could lift it and drop things through to a friend in the cellar. Soup made them both promise to keep their hands where he could see them.</p>
+<pre class="log keep"><span class="ln">Consomme brings the flat of his blade down on a mill rat.</span><span class="ln">A mill rat lets go of Consomme's leg.</span><span class="ln">Consomme says, "that's one"</span></pre>
+<p>The other two got him into a corner. He dealt with them there and came upstairs with seven hit points and a sack of oats on each shoulder. The miller gave him eight coppers a sack. Soup handed Bas the sword hilt first, which took a whole extra command and was somehow worse than anything he could have said.</p>
+<p>They waited for the rats to come back. Bas flexed his fingers. Beside his keyboard there was a purple rubber ball a woman at the cinema had given him for his wrist. At fifteen he’d been able to spend a Saturday killing rats without any preliminary exercises.</p>
+<p>Down he went. The first rat came at him along the wall. He stepped aside, hit it twice and took no damage at all. He gave the people at the grating a moment to appreciate this.</p>
+<pre class="log keep"><span class="ln">The brindled mill rat slips behind you.</span></pre>
+<p>Ah. You were supposed to follow the first rat along the wall. Back there, level with the little gap between the meal bins, Bas could have taken them one at a time. By standing still to be admired he had given the brindled one his hamstring.</p>
+<p>He turned on it. Something bit his heel. He had nine hit points, then five, and the red word FLEE lit up at the bottom of his screen. One keystroke would take him up the stairs. His left hand found the key and rested there.</p>
+<pre class="log keep"><span class="ln cmd">&gt; kick bin</span><span class="ln">A little drift of flour falls from the rim.</span></pre>
+<p>Wrong bin. He’d wanted the loose one. He shouldered west into the gap instead. The brindled rat followed him in. The other one had to go the long way round. For two rounds of combat Bas could watch it coming all the way down the far side of the bin, one little line of text at a time. His hands knew what to do with two rounds.</p>
+<pre class="log keep"><span class="ln">The brindled mill rat dies.</span><span class="ln">You turn to face a mill rat.</span></pre>
+<p>He came up with one hit point. It was a long time since he’d had quite so much fun with one hit point. Soup sat down beside him on the top step.</p>
+<pre class="log keep"><span class="ln">Consomme says, "want me to go down for your oats"</span></pre>
+<p>They gave Pipkin the sword. It took him two visits to clear the cellar. He came up between rats to have a sit down and seemed surprised to learn that the other two had privately ruled this out. He took one sack to the miller. The other was too heavy to carry at the same time. By the time he went back for it something inside the cellar door was making a familiar scratching noise.</p>
+<p>Pipkin went to see the yardmaster. He spent his six points again. On his second go he came out with teeth marks in both legs and two sacks of oats. He stood at the counter for a bit after the miller paid him.</p>
+<pre class="log keep"><span class="ln">SmallPipkin says, "I shall keep this one."</span><span class="ln">You say, "Even with all the bites?"</span><span class="ln">SmallPipkin says, "I like the walk back with both sacks. He opens the door for you."</span></pre>
+<p>Bas had been through that door any number of times. It had a thumb latch. He’d always had a thumb free.</p>
+<p>They sold the sword and split the money three ways. Back in the hall Bas stopped in front of the noticeboard. Somebody had mended a tear across the bottom of the guide by pasting a strip of paper over his name. He borrowed the board pencil and signed it again.</p>
+<pre class="log keep"><span class="ln">SmallPipkin says, "Would you like to change 'comfortably'?"</span></pre>
+<p>Bas thought about the two rounds he’d had in the gap between the bins, and the boy who could have used both of them without first kicking a perfectly sound piece of mill equipment.</p>
+<pre class="log keep"><span class="ln">You say, "Leave it."</span></pre>
+</div>
+<nav class="chapter-end" aria-label="Episode navigation"><a class="next" href="#episode-09" rel="next"><span class="small">Next · Episode Nine</span><span class="t">Ounce for Ounce</span></a></nav>
+</section>
+
+<section class="chapter" id="episode-09" data-title="Ounce for Ounce" data-label="Episode Nine" aria-labelledby="episode-09-h">
+<header class="chapter-head"><p class="chapter-label">Episode Nine</p><h2 id="episode-09-h">Ounce for Ounce</h2></header>
+<div class="chapter-body">
+<p>TinOfPeas wanted three people for an expedition to the chalk pits. One would work the lift, one would attend to the slugs and one would be required to hold her coat. Bas was first to answer and got the coat.</p>
+<pre class="log keep"><span class="ln">You say, "I can do slugs."</span><span class="ln">TinOfPeas says, "it's a nice coat"</span></pre>
+<p>In the kitchen of the Silver Eel there was a brass scale. If you brought the cook an inkcap weighing a pound or more he put your name on the menu. For one whole evening people could order <em>Cream of TinOfPeas</em>. Peas had a particular desire to see this in print.</p>
+<p>The trouble with an inkcap was knowing when to pick it. Left to itself in the chalk it would double in size every few minutes until, somewhere between the size of a breakfast cup and a decent Sunday hat, the whole thing went to ink. Peas had got to fifteen ounces on Thursday. The cook had given her two coppers and put onion soup on the menu.</p>
+<p>She took them down through the quarry to a wooden tub on a chain. Soup stayed at the winding gear. Peas and Pipkin got in the tub. Bas had to wear the coat to get both hands free to climb in and was still trying to find a tactful way of asking which button did what when Soup lowered them away.</p>
+<pre class="log keep"><span class="ln">TinOfPeas says, "bottom one undone love or you'll sit on it"</span></pre>
+<p>The tub came to rest on a shelf of chalk. Bas got out into a low wet gallery, with two white buttons coming up side by side through the floor. Away to the east something made a noise like a boot coming out of mud.</p>
+<p>Pipkin took up his post at the narrow end of the gallery. You discouraged a chalk slug by turning it round. They were too broad to turn themselves round in the passage. Bas had once tried a sword on one. It had taken the rust off beautifully.</p>
+<pre class="log keep"><span class="ln">Pipkin turns a chalk slug to face east.</span><span class="ln">Pipkin says, "There's a second one coming west. What happens when they meet?"</span><span class="ln">TinOfPeas says, "you get one on top of the other"</span></pre>
+<p>Bas crouched down by the buttons. As you watched an inkcap grow, little brown scales appeared on the top and the edges began to curl upwards. At the point where Peas would normally have picked them she put her hands behind her back. This was an actual command. You could almost hear the effort it was costing her at the other end.</p>
+<pre class="log keep"><span class="ln">BishopOfSoup tells you, "anything doing down there"</span><span class="ln">You tell BishopOfSoup, "Two coming along nicely."</span><span class="ln">BishopOfSoup tells you, "what about the mushrooms"</span></pre>
+<p>A third slug arrived. Pipkin got interested in whether he could turn the middle one over without disturbing the other two. One came through. Bas put down a knee to stop it. A message informed him that he had got chalk on his trousers. He checked the coat.</p>
+<p>The first mushroom was about the size of Bas’s fist. The second had come up a little later and was catching it. Peas took her hands out from behind her back and picked the big one.</p>
+<pre class="log keep"><span class="ln">TinOfPeas hefts a shaggy inkcap.</span><span class="ln">TinOfPeas says, "oh you sod"</span></pre>
+<p>Fifteen ounces again. Bas could see Peas examining the remaining mushroom. If she was any judge this one was a good fifteen ounces too. She’d give it one more turn.</p>
+<p>Soup wanted to know what they were all saying. He was developing quite a feeling for a mushroom he’d never seen. Bas began sending him what came up on the screen. The rim of the cap curled. He sent that. A bead of moisture appeared on the underside. He sent that too.</p>
+<pre class="log keep"><span class="ln">BishopOfSoup tells you, "pick it"</span><span class="ln">You tell BishopOfSoup, "She knows what she's doing."</span></pre>
+<p>Peas sent Bas a tell.</p>
+<pre class="log keep"><span class="ln">TinOfPeas tells you, "what does soup think"</span></pre>
+<p>By the time he’d told her, a drop of ink had fallen onto the chalk. Pipkin was having trouble at the passage mouth. The slugs had arrived at an arrangement among themselves which allowed the bottom one to go backwards.</p>
+<p>Peas got hold of the stem. The cap came off in her hand.</p>
+<pre class="log keep"><span class="ln">TinOfPeas holds up an exceptionally fine shaggy inkcap.</span><span class="ln">A little black ink runs down TinOfPeas's wrist.</span></pre>
+<p>She had it. Pipkin turned the bottom slug. Bas got the three of them into the tub and rang for Soup, who wound them up fast enough to make the chain slip. At the lip of the quarry Peas handed the mushroom to Bas to heft. Twenty-two ounces. He handed it straight back.</p>
+<p>They went up Quarry Lane at a run. At the Eel the cook took the big inkcap, set it on the brass scale and rang a little bell. Soup went out to the bar to read the menu. There was a pause long enough for Peas to get her coat off Bas.</p>
+<pre class="log keep"><span class="ln">BishopOfSoup tells you, "she's going to want to come and see this"</span></pre>
+<p>Bas followed her into the bar. There it was on the slate, with a price beside it and a little drawing of a tureen.</p>
+<pre class="log keep"><span class="ln">  Cream of TinOfPeas ........ 3d</span></pre>
+<p>Peas ordered a bowl. Bas ordered a bowl. They sat at the counter eating it while Soup and Pipkin borrowed the fifteen-ouncer and went back to the quarry. Pipkin had a theory about how many slugs it would feed. He’d offered to do the winding, and Soup had been forty minutes on the handle end of a chain listening to other people have all the fun.</p>
+<p>Duck came in towards closing time. He read the slate, looked along the counter at Peas and ordered the fish.</p>
+</div>
+<nav class="chapter-end" aria-label="Episode navigation"><a class="next" href="#episode-10" rel="next"><span class="small">Next · Episode Ten</span><span class="t">The Inshore Fleet</span></a></nav>
+</section>
+
+<section class="chapter" id="episode-10" data-title="The Inshore Fleet" data-label="Episode Ten" aria-labelledby="episode-10-h">
+<header class="chapter-head"><p class="chapter-label">Episode Ten</p><h2 id="episode-10-h">The Inshore Fleet</h2></header>
+<div class="chapter-body">
+<p>At a quarter past two on Wednesday, Peas came on to return a saucer. She’d taken it home from the Eel with a piece of seed cake on it. Ordinarily this would have waited until Thursday. Her afternoon had reached the point where returning a saucer in Bellweather seemed preferable to doing the one in her sink.</p>
+<pre class="log keep"><span class="ln">Pipkin tells you, "If you're coming past the chandlery would you mind buying a penn'orth of red pins?"</span><span class="ln">You tell Pipkin, "what have you done with the last lot"</span><span class="ln">Pipkin tells you, "Missed."</span></pre>
+<p>She bought the pins. At the back of the chandlery, past the coils of tarred rope, there was a little door down to the chart room. She had been playing Bellweather for quite a bit longer than Pipkin had and he had to come upstairs and show her which coil to move.</p>
+<p>On opposite sides of a baize screen were two desks. On one a brass plate said HOME WATERS. On the other it said INSHORE FLEET. Whoever had fitted the plates had evidently meant to come back with a better name for one of them.</p>
+<p>Pipkin took the pins round to Home Waters. Peas went with him. There were two charts on the desk. On the lower one, in water the colour of the walls at her dentist’s, he had arranged five little lead ships. The upper one had holes in it, rows one to ten, columns A to J. White pins for hits. Red for all the bits of sea he had established to his satisfaction were wet.</p>
+<pre class="log keep"><span class="ln">Pipkin says, "I have sunk everything except the shrimp boat."</span><span class="ln">You say, "who are you playing"</span><span class="ln">Pipkin says, "The inshore fleet."</span><span class="ln">You say, "yes love. who's round the other side"</span><span class="ln">Pipkin says, "Also me. I'll be round there after tea."</span></pre>
+<p>Peas put the bag of pins down. Many years ago she had tried playing both sides of a hand of bridge. She had been unable to get past a certain want of surprise when dummy went down.</p>
+<p>Pipkin liked to play one shot on each side per day. He did Home Waters on his way to the post office and Inshore on his way back from the keep. To begin with it had taken him a whole morning to set out the ships, since both he and his opponent had been inclined to put them somewhere sensible. Lately, he said, he’d come to have considerable doubts about his opponent.</p>
+<p>He fired at G6. A little jet of water came up through the hole and spotted the baize.</p>
+<pre class="log keep"><span class="ln">Pipkin puts a red pin in G6.</span><span class="ln">You say, "can't you just look round the screen"</span><span class="ln">Pipkin says, "Certainly. Would you mind taking your saucer? There's a ship under it."</span></pre>
+<p>Peas picked it up. He put the cover down on Home Waters and took her round to the other desk. The inshore fleet was in a bad way. Four of its ships lay on their sides at the edge of the chart. The shrimp boat had two holes to its name and Pipkin had lodged it up in the top left corner, at A1 and A2.</p>
+<pre class="log keep"><span class="ln">You say, "well you'll know where it is tomorrow"</span><span class="ln">Pipkin says, "Will you?"</span></pre>
+<p>She said of course she would. The shrimp boat had survived a considerable amount of bombing in the immediate neighbourhood. It looked like the last little house in a terrace still holding out against the sale of the land for a car park. Anybody could remember where that was.</p>
+<p>She took the saucer back to the Eel. While the landlord was thanking her on behalf of the establishment she got a private tell from Duck.</p>
+<pre class="log keep"><span class="ln">MunicipalDuck tells you, "how are our boys doing"</span><span class="ln">You tell MunicipalDuck, "whose boys"</span><span class="ln">MunicipalDuck tells you, "inshore"</span></pre>
+<p>Duck came in briefly before work most days. Soup, who was inclined to see the matter from the other desk, had been leaving him rather unpleasant little notes about the fate of his navy. Duck would be obliged if she could give him anything hopeful to pass on at the next opportunity.</p>
+<p>Peas went back down to the chart room. On the inshore firing chart there was a white pin at F8. Red pins above it and below. Whatever they’d hit lay across the chart. According to the brass markers on the rail, Home Waters had only its two-hole shrimp boat left afloat too.</p>
+<pre class="log keep"><span class="ln">You say, "well it's e8 or g8. i'd have e8"</span><span class="ln">Pipkin says, "We're playing G8."</span><span class="ln">You say, "please yourself"</span></pre>
+<p>She went to hang out the washing. After tea she signed in again. There was a red pin at G8. Peas took some pains over the phrasing of her next tell.</p>
+<pre class="log keep"><span class="ln">You tell Pipkin, "ha"</span></pre>
+<p>At ten the following morning a man came to replace her gas meter. He had to go outside a number of times to fetch things from the van, which left her free to see about the war. She found Pipkin and Soup at the Home Waters desk. Soup had brought his own pointer. He was using it to indicate two neighbouring holes in a patch of otherwise thoroughly explored sea.</p>
+<p>They were A1 and A2.</p>
+<p>Peas had the odd experience of dearly wanting them both to get on with it and to look absolutely anywhere else. She put her hands behind her back. Pipkin fired at A1. The jet that came up was a good deal smaller when it had to come through a shrimp boat. Soup fetched a white pin out of the tray.</p>
+<pre class="log keep"><span class="ln">BishopOfSoup says, "which end have we hit do you think"</span><span class="ln">You say, "i do hope you aren't asking me"</span></pre>
+<p>At the front door the meter man called to ask her to turn on a hob. She left them to it. When she got back, Soup was outside the chandlery explaining to Duck on the public channel what happened to a country which entrusted its maritime defence to a shrimp boat.</p>
+<p>Pipkin was still at the desk. Now Soup had taken his pointer away, Peas could see B1 was open too. She could remember perfectly well having seen the boat running down the edge. The longer she looked at the little white pin the easier it was to see it going across.</p>
+<pre class="log keep"><span class="ln">Pipkin says, "Well? Do you remember?"</span><span class="ln">You say, "i've narrowed it down to two"</span><span class="ln">Pipkin says, "Yes. It's a much better game the second day."</span></pre>
+<p>While the man with the meter went out for the little hoover, Pipkin offered her the afternoon shot. When the man came back she was on the other side of the screen with a white pin through F8, a red one through G8 and her hand on the firing lever.</p>
+<pre class="log keep"><span class="ln">You say, "what time's tea"</span><span class="ln">Pipkin says, "For naval purposes, half past four."</span></pre>
+<p>She took her hand off the lever. Half past four would do. There was a saucer in the sink for her to be getting on with.</p>
+</div>
+<nav class="chapter-end" aria-label="Episode navigation"><p class="fin"><span aria-hidden="true">❦</span><br>To be continued.</p></nav>
+</section>
+
+      <span class="end-marker" aria-hidden="true"></span>
+    </div>
+  </div>
+</main>
+
+<footer class="bar bar-bottom js-only" id="bar-bottom">
+  <button class="icon-btn" id="prev" type="button" aria-label="Previous page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <div class="progress">
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+    <p class="progress-text" id="progress-text"></p>
+  </div>
+  <button class="icon-btn" id="next" type="button" aria-label="Next page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</footer>
+
+<div class="sr-only" aria-live="polite" id="announcer"></div>
+
+<!-- Contents ------------------------------------------------------------- -->
+<dialog class="sheet sheet-left" id="toc" aria-labelledby="toc-h">
+  <div class="sheet-head">
+    <h2 id="toc-h">Contents</h2>
+    <button class="icon-btn close" type="button" data-close aria-label="Close contents">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav aria-labelledby="toc-h">
+    <a class="toc-intro" href="#introduction" data-target="introduction">Introduction</a>
+    <ol class="toc-list"><li><a href="#episode-01" data-target="episode-01"><span class="num">1</span><span class="t">Six Chairs Upstairs</span><span class="mins">4 min</span></a></li><li><a href="#episode-02" data-target="episode-02"><span class="num">2</span><span class="t">Four Jacks</span><span class="mins">4 min</span></a></li><li><a href="#episode-03" data-target="episode-03"><span class="num">3</span><span class="t">The Away Fixture</span><span class="mins">4 min</span></a></li><li><a href="#episode-04" data-target="episode-04"><span class="num">4</span><span class="t">Ten Minutes</span><span class="mins">3 min</span></a></li><li><a href="#episode-05" data-target="episode-05"><span class="num">5</span><span class="t">Half Past Eight</span><span class="mins">4 min</span></a></li><li><a href="#episode-06" data-target="episode-06"><span class="num">6</span><span class="t">Low Water</span><span class="mins">4 min</span></a></li><li><a href="#episode-07" data-target="episode-07"><span class="num">7</span><span class="t">The Other End</span><span class="mins">3 min</span></a></li><li><a href="#episode-08" data-target="episode-08"><span class="num">8</span><span class="t">Comfortably</span><span class="mins">5 min</span></a></li><li><a href="#episode-09" data-target="episode-09"><span class="num">9</span><span class="t">Ounce for Ounce</span><span class="mins">4 min</span></a></li><li><a href="#episode-10" data-target="episode-10"><span class="num">10</span><span class="t">The Inshore Fleet</span><span class="mins">5 min</span></a></li></ol>
+  </nav>
+  <p class="sheet-foot">10 episodes so far. A tick marks the ones you've finished.</p>
+</dialog>
+
+<!-- Settings ------------------------------------------------------------- -->
+<dialog class="sheet sheet-right" id="settings" aria-labelledby="settings-h">
+  <div class="sheet-head">
+    <h2 id="settings-h">Reading settings</h2>
+    <button class="icon-btn close" type="button" data-close aria-label="Close settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <form class="settings" id="settings-form" onsubmit="return false">
+    <fieldset class="seg">
+      <legend>Colours</legend>
+      <label><input type="radio" name="theme" value="auto"><span>Auto</span></label>
+      <label class="sw-light"><input type="radio" name="theme" value="light"><span>Light</span></label>
+      <label class="sw-paper"><input type="radio" name="theme" value="paper"><span>Paper</span></label>
+      <label class="sw-dark"><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+    </fieldset>
+
+    <div class="row switch-row">
+      <label for="contrast">High contrast</label>
+      <input type="checkbox" role="switch" id="contrast" name="contrast" value="high">
+    </div>
+
+    <div class="row range-row">
+      <label for="size">Text size</label>
+      <div class="stepper">
+        <button type="button" class="icon-btn small" data-step="size" data-dir="-1" aria-label="Smaller text"><span aria-hidden="true" style="font-size:.8em">A</span></button>
+        <input type="range" id="size" name="size" min="0.8" max="2.2" step="0.05">
+        <button type="button" class="icon-btn small" data-step="size" data-dir="1" aria-label="Larger text"><span aria-hidden="true" style="font-size:1.25em">A</span></button>
+      </div>
+      <output for="size" id="size-out"></output>
+    </div>
+
+    <div class="row range-row">
+      <label for="leading">Line spacing</label>
+      <div class="stepper">
+        <button type="button" class="icon-btn small" data-step="leading" data-dir="-1" aria-label="Tighter lines">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 12h14M5 15h14"/></svg>
+        </button>
+        <input type="range" id="leading" name="leading" min="1.2" max="2.4" step="0.1">
+        <button type="button" class="icon-btn small" data-step="leading" data-dir="1" aria-label="Looser lines">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg>
+        </button>
+      </div>
+      <output for="leading" id="leading-out"></output>
+    </div>
+
+    <fieldset class="seg">
+      <legend>Typeface</legend>
+      <label><input type="radio" name="font" value="serif"><span class="f-serif">Book</span></label>
+      <label><input type="radio" name="font" value="sans"><span class="f-sans">Sans</span></label>
+      <label><input type="radio" name="font" value="legible"><span class="f-legible">Legible</span></label>
+    </fieldset>
+
+    <fieldset class="seg">
+      <legend>Letter and word spacing</legend>
+      <label><input type="radio" name="spacing" value="normal"><span>Normal</span></label>
+      <label><input type="radio" name="spacing" value="wide"><span>Wider</span></label>
+    </fieldset>
+
+    <fieldset class="seg">
+      <legend>Line length</legend>
+      <label><input type="radio" name="measure" value="narrow"><span>Short</span></label>
+      <label><input type="radio" name="measure" value="medium"><span>Medium</span></label>
+      <label><input type="radio" name="measure" value="wide"><span>Long</span></label>
+    </fieldset>
+
+    <fieldset class="seg">
+      <legend>Alignment</legend>
+      <label><input type="radio" name="align" value="left"><span>Ragged</span></label>
+      <label><input type="radio" name="align" value="justify"><span>Justified</span></label>
+    </fieldset>
+
+    <fieldset class="seg">
+      <legend>Layout</legend>
+      <label><input type="radio" name="layout" value="pages"><span>Pages</span></label>
+      <label><input type="radio" name="layout" value="scroll"><span>Scrolling</span></label>
+    </fieldset>
+
+    <div class="row switch-row" id="spread-row">
+      <label for="spread">Two pages side by side on wide screens</label>
+      <input type="checkbox" role="switch" id="spread" name="spread" value="on">
+    </div>
+
+    <div class="row switch-row">
+      <label for="motion">Animate page turns</label>
+      <input type="checkbox" role="switch" id="motion" name="motion" value="on">
+    </div>
+
+    <p class="row"><button type="button" class="btn" id="reset-settings">Reset to defaults</button></p>
+  </form>
+
+  <details class="keys">
+    <summary>Keyboard shortcuts</summary>
+    <dl>
+      <dt><kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd></dt><dd>Next page</dd>
+      <dt><kbd>←</kbd> <kbd>Shift</kbd>+<kbd>Space</kbd> <kbd>PgUp</kbd></dt><dd>Previous page</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous or next episode</dd>
+      <dt><kbd>T</kbd></dt><dd>Contents</dd>
+      <dt><kbd>S</kbd></dt><dd>Reading settings</dd>
+      <dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>Text size</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close a panel</dd>
+    </dl>
+    <p>On a touch screen, tap the edges or swipe to turn the page. Tap the middle to hide the toolbars.</p>
+  </details>
+</dialog>
+</body>
+</html>

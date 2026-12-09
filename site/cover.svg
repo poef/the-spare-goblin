@@ -1,0 +1,82 @@
+<svg class="cover-art" viewBox="0 -24 480 354" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cover-title cover-desc">
+  <title id="cover-title">Pipkin carries a chair upstairs</title>
+  <desc id="cover-desc">A small goblin with enormous ears climbs a staircase behind a walnut dining chair nearly as tall as he is, peering over the top rail. Three identical speech bubbles trail up the stairs behind him, each saying: Good evening. I'm Pipkin.</desc>
+  <style>
+    .ink{stroke:var(--art-ink,#2b2118);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .thin{stroke-width:1.6}
+    .wood{fill:var(--art-wood,#7a4a2a)}
+    .woodlight{fill:var(--art-wood-light,#9a6338)}
+    .skin{fill:var(--art-goblin,#8fae5a)}
+    .tunic{fill:var(--art-tunic,#b8863b)}
+    .stair{fill:var(--art-stair,#e6d8bf)}
+    .paper{fill:var(--art-paper,#fffaf0)}
+    .nofill{fill:none}
+    .inkfill{fill:var(--art-ink,#2b2118)}
+    .say{font-family:var(--font-serif,Georgia,serif);font-style:italic;font-size:15px;fill:var(--art-ink,#2b2118)}
+  </style>
+
+  <!-- stairs -->
+  <path class="stair ink" d="M0 330 V312 H70 V276 H160 V240 H250 V204 H340 V168 H430 V132 H480 V330 Z"/>
+  <path class="ink thin nofill" d="M70 312 H0 M160 276 H70 M250 240 H160 M340 204 H250 M430 168 H340" opacity=".35"/>
+
+  <!-- earlier introductions, trailing downstairs -->
+  <g opacity=".28">
+    <path class="paper ink thin" d="M18 200 h196 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-150 l-14 14 l2 -14 h-34 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12 z"/>
+    <text class="say" x="30" y="228">Good evening. I’m Pipkin.</text>
+  </g>
+  <g opacity=".5">
+    <path class="paper ink thin" d="M22 112 h196 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-140 l-14 14 l2 -14 h-44 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12 z"/>
+    <text class="say" x="34" y="140">Good evening. I’m Pipkin.</text>
+  </g>
+  <g>
+    <path class="paper ink thin" d="M252 -18 h196 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-118 l-30 26 l10 -26 h-48 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12 z"/>
+    <text class="say" x="264" y="10">Good evening. I’m Pipkin.</text>
+  </g>
+
+  <!-- goblin, behind the chair -->
+  <g>
+    <!-- feet -->
+    <ellipse class="tunic ink" cx="286" cy="199" rx="11" ry="5.5"/>
+    <ellipse class="tunic ink" cx="313" cy="199" rx="11" ry="5.5"/>
+    <!-- legs -->
+    <path class="skin ink" d="M282 178 v18 h8 v-18 z M306 178 v18 h8 v-18 z"/>
+    <!-- body -->
+    <path class="tunic ink" d="M270 104 q28 -10 56 0 l6 78 q-34 8 -68 0 z"/>
+    <!-- ears -->
+    <path class="skin ink" d="M280 76 q-24 -10 -52 -34 l6 10 l-4 3 q14 30 50 37 z"/>
+    <path class="skin ink" d="M318 76 q26 -10 54 -36 q-10 38 -52 50 z"/>
+    <path class="ink thin nofill" d="M274 80 q-16 -8 -30 -24 M325 80 q18 -8 34 -26" opacity=".45"/>
+    <!-- head -->
+    <circle class="skin ink" cx="299" cy="84" r="24"/>
+    <path class="ink thin nofill" d="M293 61 q-2 -8 -7 -10 M299 60 q1 -9 -2 -13 M305 61 q4 -7 9 -8"/>
+    <!-- eyes, looking up the stairs -->
+    <ellipse class="paper ink thin" cx="292" cy="79" rx="6" ry="7"/>
+    <ellipse class="paper ink thin" cx="309" cy="79" rx="6" ry="7"/>
+    <circle class="inkfill" cx="295" cy="77" r="2.6"/>
+    <circle class="inkfill" cx="312" cy="77" r="2.6"/>
+    <path class="ink thin nofill" d="M285 68 q6 -4 12 -1 M304 67 q6 -3 12 1"/>
+    <!-- nose resting on the rail -->
+    <path class="skin ink" d="M299 82 q10 10 15 24 q-1 4 -5 2 q-8 -6 -15 -12 z"/>
+  </g>
+
+  <!-- walnut dining chair -->
+  <g>
+    <!-- back legs -->
+    <path class="wood ink" d="M268 150 l-1 42 h6 l1 -42 z M330 150 l1 42 h6 l-1 -42 z"/>
+    <!-- back posts -->
+    <path class="wood ink" d="M266 96 q-2 30 2 56 h7 q-3 -26 -1 -56 z M330 96 q2 30 -2 56 h7 q4 -26 2 -56 z"/>
+    <!-- splat -->
+    <path class="woodlight ink" d="M294 104 q-10 16 -4 30 q4 8 -2 16 h22 q-6 -8 -2 -16 q6 -14 -4 -30 z"/>
+    <!-- crest rail -->
+    <path class="wood ink" d="M258 93 q42 -12 88 0 l-2 12 q-42 -10 -84 0 z"/>
+    <!-- hands gripping the rail -->
+    <path class="skin ink" d="M270 88 q4 -6 10 -2 l1 10 q-6 3 -11 -1 z"/>
+    <path class="skin ink" d="M322 86 q6 -4 10 2 l-1 9 q-6 3 -10 -1 z"/>
+    <!-- seat -->
+    <path class="woodlight ink" d="M262 150 h84 l14 14 h-112 z"/>
+    <path class="wood ink" d="M248 164 h112 v7 h-112 z"/>
+    <!-- front legs -->
+    <path class="wood ink" d="M252 171 l-2 30 h7 l2 -30 z M349 171 l2 30 h7 l-2 -30 z"/>
+    <path class="ink thin nofill" d="M256 186 h96" opacity=".6"/>
+  </g>
+</svg>
