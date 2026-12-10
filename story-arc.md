@@ -1,6 +1,6 @@
 # Where Bellweather might go
 
-*A working outline, revisited after episode nine, Ounce for Ounce.*
+*A working outline after episode twelve, One for the Coach. A first year of 52 Thursday stories gives us room to write towards some of these possibilities.*
 
 Bas wanted to come home from work, log in, and have to go and find Pipkin. He imagined wondering where the goblin had got to. A good place to reach someday would be Bas coming home with something to tell him. He knows where Pipkin usually is on a Thursday. He hopes he’s there.
 
@@ -11,6 +11,8 @@ Pipkin already has a place here. Duck was cross when he came back late. You have
 Then we found out that Soup used to go upstairs at the Eel to look at the salt works he’d built. All those years in the game have given the regulars things to be proud of, things to live down, and versions of one another that are years out of date. Pipkin has met Soup at forty-odd. He’s also had a walk round inside something Soup made at seventeen. There’s room for both of them to come away from that with a different idea of Soup.
 
 ## Where that could lead
+
+We’d imagined Bas coming home with something to tell Pipkin. Nell got there first. By the first roundabout she’s seen something on the hockey coach she wants the goblin to see, and she knows her dad can pass it on. It leaves Duck with the small pleasure of having two people to tell about the same hand of cards.
 
 **Give Pipkin time to acquire a history of his own.** So far we’ve seen him take up somebody else’s aim, get an idea about a plum and keep a promise rather badly. Further along, I’d like him to reconsider something he once wanted. Perhaps he reads an old letter to himself, understands perfectly well why he wrote it, and decides he’d do it differently now. What interests me is who he goes to afterwards and whether they remember it the same way.
 
@@ -28,9 +30,17 @@ Let Bas bring some of his own world home with him. Pipkin heard him do the horse
 
 The small offhand discoveries about his days can begin whenever they come up. The window can wait until there’s something in particular he’d like to see through it. The evening when Bas stays up telling him about it himself is worth having too.
 
+## Later in the year, Pipkin could become a wizard
+
+Give Pipkin time to live in Bellweather and find something he wants to make there. Soup can tell him how players get to write rooms and objects of their own. First you reach level twenty. Then the existing wizards consider your application.
+
+Keep the overnight run for when it’ll be funny. Bas hears that Pipkin wants to gain levels and spends a quiet half-hour at the cinema writing out a route for him. By the time he brings it home the next day, Pipkin is level twenty. Bas has twenty-seven years’ experience and a perfectly good map. What he’d like to know now is how Pipkin did it. The wizards can take their time getting back to him.
+
+Once Pipkin gets to build, stay long enough to see what the regulars actually do with his work. Soup once put a loose wheel on a cart to teach people how to mend it. He could hardly have foreseen Peas spending years putting the thing away. There’s a pleasure like that in store for Pipkin, though it may take him a while to see the funny side.
+
 ## Much further off, a visitor with a YouTube channel
 
-One of the early inspirations was a video about visiting an almost abandoned online game. The visitor found people who were glad to see them. Their video went viral. We put that possibility here so we could set it aside for a good long while. Whole stretches of the serial can go by with the regulars absorbed in affairs of their own. When we next take stock, see how we feel about the visitor then.
+One of the early inspirations was a video about visiting an almost abandoned online game. Wizardhood gives our visitor a reason to pick this particular game. Word could get out that an AI plays a goblin in an old MUD, that the other wizards have admitted him, and that you can log in and try something he made. Someone with a YouTube channel comes to see for themselves. Let Pipkin have made it for reasons of his own before it occurs to anybody that people outside Bellweather might be interested.
 
 Give the visitor an evening worth telling somebody about. They log in wondering whether anybody still plays and have some small difficulty they’re too embarrassed to mention. Pipkin has been around long enough to recognise the signs. At some point in the evening he can tell them, quite truthfully, “I did that too.” By the time the visitor logs off, somebody at the Eel hopes they’ll come back on Thursday.
 

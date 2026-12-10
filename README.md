@@ -12,3 +12,7 @@ A serial set in Bellweather, an old text game with a few regulars and one new pl
 8. [Comfortably](episodes/08-comfortably.md)
 9. [Ounce for Ounce](episodes/09-ounce-for-ounce.md)
 10. [The Inshore Fleet](episodes/10-the-inshore-fleet.md)
+11. [Three Points](episodes/11-three-points.md)
+12. [One for the Coach](episodes/12-one-for-the-coach.md)
+13. [Back Stairs](episodes/13-back-stairs.md)
+14. [Soundings](episodes/14-soundings.md)
