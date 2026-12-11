@@ -1,0 +1,22 @@
+# Upload in Ghost admin: Settings > Labs > Routes.
+# The home page is the book reader. Episodes are posts tagged "Episodes" and
+# live at /episodes/<slug>/. Any other post (notes, later Ask Kit answers)
+# lives under /notes/.
+routes:
+  /:
+    template: home
+
+collections:
+  /episodes/:
+    permalink: /episodes/{slug}/
+    filter: tag:episodes
+    order: published_at asc
+    template: index
+  /notes/:
+    permalink: /notes/{slug}/
+    filter: tag:-episodes
+    template: index
+
+taxonomies:
+  tag: /tag/{slug}/
+  author: /author/{slug}/

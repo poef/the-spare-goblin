@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{@site.locale}}"{{#is "home"}} class="reader"{{/is}}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{meta_title}}</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="{{asset "css/reader.css"}}">
+<script>
+  /* Apply saved reading preferences before first paint. Only the reader page
+     uses the paged layout; other pages share the colours and type settings. */
+  (function () {
+    var d = document.documentElement;
+    var reader = d.classList.contains("reader");
+    d.classList.add("js");
+    try {
+      var s = JSON.parse(localStorage.getItem("spare-goblin:settings") || "{}");
+      for (var k in s) {
+        if (typeof s[k] === "object") continue;
+        if (!reader && (k === "layout" || k === "spread" || k === "motion")) continue;
+        d.dataset[k] = s[k];
+      }
+      if (s.size) d.style.setProperty("--size", s.size);
+      if (s.leading) d.style.setProperty("--leading", s.leading);
+    } catch (e) {}
+  })();
+</script>
+{{#is "home"}}<script src="{{asset "js/reader.js"}}" defer></script>{{/is}}
+{{ghost_head}}
+</head>
+<body class="{{body_class}}">
+{{{body}}}
+{{ghost_foot}}
+</body>
+</html>

@@ -1,0 +1,19 @@
+{{!< default}}
+{{!-- Plain pages: About, and later Ask Kit. --}}
+<a class="skip-link" href="#article">Skip to the text</a>
+{{> "page-header"}}
+
+{{#post}}
+<main class="article" id="article" tabindex="-1">
+  <article class="{{post_class}}">
+    {{#match @page.show_title_and_feature_image}}
+    <header class="chapter-head">
+      <h1>{{title}}</h1>
+    </header>
+    {{/match}}
+    <div class="chapter-body gh-content">
+      {{content}}
+    </div>
+  </article>
+</main>
+{{/post}}

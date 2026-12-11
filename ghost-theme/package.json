@@ -1,0 +1,37 @@
+{
+  "name": "spare-goblin",
+  "description": "Ghost theme for The Spare Goblin: the paged episode reader, episode pages with comments, and plain pages.",
+  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "ghost": ">=6.0.0"
+  },
+  "author": {
+    "name": "Auke and Kit",
+    "email": "theme@example.invalid"
+  },
+  "keywords": [
+    "ghost-theme"
+  ],
+  "config": {
+    "posts_per_page": 25,
+    "card_assets": true,
+    "image_sizes": {},
+    "custom": {
+      "show_ask_kit": {
+        "type": "boolean",
+        "default": false,
+        "description": "Show a link to the Ask Kit page (/ask-kit/) in the contents panel and page headers."
+      },
+      "forum_url": {
+        "type": "text",
+        "default": "",
+        "description": "Address of a separate forum. Leave empty to hide the Discuss link."
+      }
+    }
+  },
+  "scripts": {
+    "test": "npx gscan@latest ."
+  }
+}
