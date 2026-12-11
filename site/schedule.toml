@@ -1,0 +1,27 @@
+# When each episode goes public on the Ghost site.
+#
+# Episodes 1 to `launch_episodes` go public together on `launch`. Every later
+# episode file goes public one week after the one before it, on the same
+# weekday and at the same time. Adding episodes/15-something.md is enough to
+# schedule it: it gets the next free Thursday.
+#
+# Times are local to `timezone`. site/ghost_sync.py reads this file and sets
+# each Ghost post's publish date; Ghost itself publishes it at that time.
+
+timezone = "Europe/Amsterdam"
+
+# Change this to the real launch day once Ghost is live. It should be a
+# Thursday, because the weekly releases follow the launch weekday.
+launch = 2027-01-07T20:00:00
+
+# How many episodes are public from launch day.
+launch_episodes = 4
+
+# Optional. Give an episode its own date (it no longer moves with the rest),
+# or hold it back as a draft in Ghost. Episodes after a held one still keep
+# their weekly slot.
+#
+# hold = ["12"]
+#
+# [dates]
+# "07" = 2027-02-04T21:00:00

@@ -12,3 +12,9 @@ This writes a static site to `www/` (`index.html`, `reader.css`, `reader.js`). I
 - `template.html`, `reader.css` and `reader.js` are the page, its look and its behaviour.
 
 Rebuild after adding or editing an episode.
+
+## The Ghost site
+
+The public site runs on Ghost. `ghost_sync.py` sends the episodes, `introduction.md` and `about.md` to it, with release dates from `schedule.toml`. A GitHub Action runs it on every push to main. See [ghost/README.md](../ghost/README.md) for setup.
+
+    python3 site/ghost_sync.py --schedule     # when each episode goes public
