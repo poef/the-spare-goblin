@@ -1,0 +1,14 @@
+{{!-- Links shared by the contents panel and the page header. --}}
+<ul class="site-links">
+  <li><a href="{{@site.url}}/about/">About</a></li>
+  {{#if @custom.show_ask_kit}}<li><a href="{{@site.url}}/ask-kit/">Ask Kit</a></li>{{/if}}
+  {{#if @custom.forum_url}}<li><a href="{{@custom.forum_url}}">Discuss</a></li>{{/if}}
+  {{#if @site.members_enabled}}
+    {{#if @member}}
+      <li><a href="#/portal/account" data-portal="account">Your account</a></li>
+    {{else}}
+      <li><a href="#/portal/signup" data-portal="signup">Join to comment</a></li>
+      <li><a href="#/portal/signin" data-portal="signin">Sign in</a></li>
+    {{/if}}
+  {{/if}}
+</ul>

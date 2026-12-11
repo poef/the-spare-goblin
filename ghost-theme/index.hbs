@@ -1,0 +1,17 @@
+{{!< default}}
+{{!-- Lists: all episodes at /episodes/, other posts at /notes/, tag pages. --}}
+{{> "page-header"}}
+
+<main class="article" id="article">
+  <header class="chapter-head">
+    <h1>{{#is "tag"}}{{tag.name}}{{else}}{{@site.title}}{{/is}}</h1>
+  </header>
+  <ol class="contents">
+    {{#foreach posts}}
+      <li><a href="{{url}}"><span class="t">{{title}}</span>{{#if custom_excerpt}}<span class="mins">{{custom_excerpt}}</span>{{/if}}</a></li>
+    {{else}}
+      <li>Nothing here yet.</li>
+    {{/foreach}}
+  </ol>
+  {{pagination}}
+</main>

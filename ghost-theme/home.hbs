@@ -1,0 +1,206 @@
+{{!< default}}
+{{!-- The reader: the introduction and every published episode, one at a time.
+      Ghost's get helper returns at most 100 posts, about two years of episodes. --}}
+{{#get "posts" filter="tag:episodes" limit="100" order="published_at asc" include="tags,count.comments" as |episodes pagination|}}
+<a class="skip-link" href="#reader">Skip to the story</a>
+
+<header class="bar bar-top" id="bar-top">
+  <button class="icon-btn js-only" id="open-toc" type="button" aria-haspopup="dialog" aria-controls="toc" title="Contents (T)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <span class="btn-label">Contents</span>
+  </button>
+  <p class="bar-title">
+    <span class="book-name">{{@site.title}}</span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span id="current-chapter">Introduction</span>
+  </p>
+  <button class="icon-btn js-only" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" title="Reading settings (S)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8.5 5h1L15 19M5.2 14h7.6"/><path d="M15.5 19l3-8h.6l3 8m-5.6-2.6h4.8"/></svg>
+    <span class="btn-label">Settings</span>
+  </button>
+</header>
+
+<main id="reader" tabindex="-1">
+  <div id="viewport">
+    <div id="book">
+
+<section class="chapter intro" id="introduction" data-title="Introduction" data-label="" aria-labelledby="book-title">
+  <header class="title-page">
+    <p class="kicker">A serial in Bellweather</p>
+    <h1 id="book-title">{{@site.title}}</h1>
+    <figure class="cover">
+      {{> "cover"}}
+      <figcaption>
+<pre class="log"><span class="ln">Pipkin says, "Good evening. I'm Pipkin."</span><span class="ln">TinOfPeas says, "so you said, love"</span></pre>
+      </figcaption>
+    </figure>
+    <p class="start js-only">
+      <a class="btn primary" href="{{#foreach episodes limit="1"}}{{url}}{{/foreach}}" id="start-reading">Start reading</a>
+      <a class="btn" href="#" id="resume-reading" hidden>Continue</a>
+    </p>
+  </header>
+  <div class="chapter-body">
+{{#get "pages" filter="slug:introduction" limit="1"}}{{#foreach pages}}{{content}}{{/foreach}}{{/get}}
+  </div>
+  <nav class="intro-contents" aria-labelledby="intro-contents-h">
+    <h2 id="intro-contents-h">Episodes</h2>
+    <ol class="contents">{{#foreach episodes}}<li><a href="{{url}}" data-target="{{slug}}"><span class="num">{{@number}}</span><span class="t">{{title}}</span><span class="mins">{{reading_time minute="1 min" minutes="% min"}}</span></a></li>{{/foreach}}</ol>
+  </nav>
+</section>
+
+{{#foreach episodes}}
+<section class="chapter" id="{{slug}}" data-title="{{title}}" data-label="{{custom_excerpt}}" data-url="{{url}}" aria-labelledby="{{slug}}-h">
+<header class="chapter-head">{{#if custom_excerpt}}<p class="chapter-label">{{custom_excerpt}}</p>{{/if}}<h2 id="{{slug}}-h">{{title}}</h2></header>
+<div class="chapter-body">
+{{content}}
+</div>
+<nav class="chapter-end" aria-label="Episode navigation">
+  <p class="fin" data-fin><span aria-hidden="true">❦</span><br>To be continued.</p>
+  <p class="discuss"><a href="{{url}}#comments">{{#if comment_count}}{{comment_count}} {{plural comment_count empty="comments" singular="comment" plural="comments"}} on this episode{{else}}Talk about this episode{{/if}}</a></p>
+</nav>
+</section>
+{{/foreach}}
+
+      <span class="end-marker" aria-hidden="true"></span>
+    </div>
+  </div>
+</main>
+
+<footer class="bar bar-bottom js-only" id="bar-bottom">
+  <button class="icon-btn" id="prev" type="button" aria-label="Previous page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <div class="progress">
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+    <p class="progress-text" id="progress-text"></p>
+  </div>
+  <button class="icon-btn" id="next" type="button" aria-label="Next page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</footer>
+
+<div class="sr-only" aria-live="polite" id="announcer"></div>
+
+<!-- Contents ------------------------------------------------------------- -->
+<dialog class="sheet sheet-left" id="toc" aria-labelledby="toc-h">
+  <div class="sheet-head">
+    <h2 id="toc-h">Contents</h2>
+    <button class="icon-btn close" type="button" data-close aria-label="Close contents">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav aria-labelledby="toc-h">
+    <a class="toc-intro" href="#introduction" data-target="introduction">Introduction</a>
+    <ol class="toc-list">{{#foreach episodes}}<li><a href="{{url}}" data-target="{{slug}}"><span class="num">{{@number}}</span><span class="t">{{title}}</span><span class="mins">{{reading_time minute="1 min" minutes="% min"}}</span></a></li>{{/foreach}}</ol>
+  </nav>
+  <nav class="sheet-links" aria-label="Site">{{> "site-links"}}</nav>
+  <p class="sheet-foot">{{plural pagination.total empty="No episodes yet." singular="% episode so far." plural="% episodes so far."}} A tick marks the ones you've finished.</p>
+</dialog>
+
+<!-- Settings ------------------------------------------------------------- -->
+<dialog class="sheet sheet-right" id="settings" aria-labelledby="settings-h">
+  <div class="sheet-head">
+    <h2 id="settings-h">Reading settings</h2>
+    <button class="icon-btn close" type="button" data-close aria-label="Close settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <form class="settings" id="settings-form" onsubmit="return false">
+    <fieldset class="seg">
+      <legend>Colours</legend>
+      <label><input type="radio" name="theme" value="auto"><span>Auto</span></label>
+      <label class="sw-light"><input type="radio" name="theme" value="light"><span>Light</span></label>
+      <label class="sw-paper"><input type="radio" name="theme" value="paper"><span>Paper</span></label>
+      <label class="sw-dark"><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+    </fieldset>
+
+    <div class="row switch-row">
+      <label for="contrast">High contrast</label>
+      <input type="checkbox" role="switch" id="contrast" name="contrast" value="high">
+    </div>
+
+    <div class="row range-row">
+      <label for="size">Text size</label>
+      <div class="stepper">
+        <button type="button" class="icon-btn small" data-step="size" data-dir="-1" aria-label="Smaller text"><span aria-hidden="true" style="font-size:.8em">A</span></button>
+        <input type="range" id="size" name="size" min="0.8" max="2.2" step="0.05">
+        <button type="button" class="icon-btn small" data-step="size" data-dir="1" aria-label="Larger text"><span aria-hidden="true" style="font-size:1.25em">A</span></button>
+      </div>
+      <output for="size" id="size-out"></output>
+    </div>
+
+    <div class="row range-row">
+      <label for="leading">Line spacing</label>
+      <div class="stepper">
+        <button type="button" class="icon-btn small" data-step="leading" data-dir="-1" aria-label="Tighter lines">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 12h14M5 15h14"/></svg>
+        </button>
+        <input type="range" id="leading" name="leading" min="1.2" max="2.4" step="0.1">
+        <button type="button" class="icon-btn small" data-step="leading" data-dir="1" aria-label="Looser lines">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg>
+        </button>
+      </div>
+      <output for="leading" id="leading-out"></output>
+    </div>
+
+    <fieldset class="seg">
+      <legend>Typeface</legend>
+      <label><input type="radio" name="font" value="serif"><span class="f-serif">Book</span></label>
+      <label><input type="radio" name="font" value="sans"><span class="f-sans">Sans</span></label>
+      <label><input type="radio" name="font" value="legible"><span class="f-legible">Legible</span></label>
+    </fieldset>
+
+    <fieldset class="seg">
+      <legend>Letter and word spacing</legend>
+      <label><input type="radio" name="spacing" value="normal"><span>Normal</span></label>
+      <label><input type="radio" name="spacing" value="wide"><span>Wider</span></label>
+    </fieldset>
+
+    <fieldset class="seg">
+      <legend>Line length</legend>
+      <label><input type="radio" name="measure" value="narrow"><span>Short</span></label>
+      <label><input type="radio" name="measure" value="medium"><span>Medium</span></label>
+      <label><input type="radio" name="measure" value="wide"><span>Long</span></label>
+    </fieldset>
+
+    <fieldset class="seg">
+      <legend>Alignment</legend>
+      <label><input type="radio" name="align" value="left"><span>Ragged</span></label>
+      <label><input type="radio" name="align" value="justify"><span>Justified</span></label>
+    </fieldset>
+
+    <fieldset class="seg">
+      <legend>Layout</legend>
+      <label><input type="radio" name="layout" value="pages"><span>Pages</span></label>
+      <label><input type="radio" name="layout" value="scroll"><span>Scrolling</span></label>
+    </fieldset>
+
+    <div class="row switch-row" id="spread-row">
+      <label for="spread">Two pages side by side on wide screens</label>
+      <input type="checkbox" role="switch" id="spread" name="spread" value="on">
+    </div>
+
+    <div class="row switch-row">
+      <label for="motion">Animate page turns</label>
+      <input type="checkbox" role="switch" id="motion" name="motion" value="on">
+    </div>
+
+    <p class="row"><button type="button" class="btn" id="reset-settings">Reset to defaults</button></p>
+  </form>
+
+  <details class="keys">
+    <summary>Keyboard shortcuts</summary>
+    <dl>
+      <dt><kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd></dt><dd>Next page</dd>
+      <dt><kbd>←</kbd> <kbd>Shift</kbd>+<kbd>Space</kbd> <kbd>PgUp</kbd></dt><dd>Previous page</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous or next episode</dd>
+      <dt><kbd>T</kbd></dt><dd>Contents</dd>
+      <dt><kbd>S</kbd></dt><dd>Reading settings</dd>
+      <dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>Text size</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close a panel</dd>
+    </dl>
+    <p>On a touch screen, tap the edges or swipe to turn the page. Tap the middle to hide the toolbars.</p>
+  </details>
+</dialog>
+{{/get}}

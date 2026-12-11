@@ -1,0 +1,42 @@
+{{!< default}}
+{{!-- One post on its own page. Episodes get previous and next links and
+      their discussion; other posts (notes, later Ask Kit answers) the same
+      without the episode navigation. --}}
+<a class="skip-link" href="#article">Skip to the text</a>
+{{> "page-header"}}
+
+{{#post}}
+<main class="article" id="article" tabindex="-1">
+  <article class="{{post_class}}">
+    <header class="chapter-head">
+      {{#if custom_excerpt}}<p class="chapter-label">{{custom_excerpt}}</p>{{/if}}
+      <h1>{{title}}</h1>
+      {{#has tag="episodes"}}
+        <p class="read-in-reader"><a href="{{@site.url}}/#{{slug}}">Read in the book reader</a> · {{reading_time minute="1 min" minutes="% min"}}</p>
+      {{/has}}
+    </header>
+    <div class="chapter-body gh-content">
+      {{content}}
+    </div>
+  </article>
+
+  {{#has tag="episodes"}}
+  <nav class="episode-nav" aria-label="Episodes">
+    {{#prev_post in="primary_tag"}}
+      <a class="prev" href="{{url}}" rel="prev"><span class="small">Previous{{#if custom_excerpt}} · {{custom_excerpt}}{{/if}}</span><span class="t">{{title}}</span></a>
+    {{/prev_post}}
+    {{#next_post in="primary_tag"}}
+      <a class="next" href="{{url}}" rel="next"><span class="small">Next{{#if custom_excerpt}} · {{custom_excerpt}}{{/if}}</span><span class="t">{{title}}</span></a>
+    {{else}}
+      <p class="fin"><span aria-hidden="true">❦</span><br>To be continued.</p>
+    {{/next_post}}
+  </nav>
+  {{/has}}
+
+  {{#if comments}}
+  <section class="discussion" id="comments">
+    {{comments title="Talk about this episode" count=true}}
+  </section>
+  {{/if}}
+</main>
+{{/post}}
