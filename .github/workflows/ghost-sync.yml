@@ -1,0 +1,84 @@
+# Sends the episodes, pages and theme in this repo to the Ghost site.
+#
+# Runs on every push to main that touches them, and by hand from the Actions
+# tab (with a dry run option). Ghost publishes scheduled episodes by itself,
+# so nothing needs to run on release day.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   GHOST_URL            the site's address, like https://example.org
+#   GHOST_ADMIN_API_KEY  from a custom integration in Ghost admin
+# Until both exist, the job says so and does nothing.
+
+name: Sync to Ghost
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "episodes/**"
+      - "site/introduction.md"
+      - "site/about.md"
+      - "site/schedule.toml"
+      - "site/build.py"
+      - "site/ghost_sync.py"
+      - "ghost-theme/**"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show what would change"
+        type: boolean
+        default: true
+
+concurrency:
+  group: ghost-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GHOST_URL: ${{ secrets.GHOST_URL }}
+      GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Show the release schedule
+        run: python3 site/ghost_sync.py --schedule
+
+      - name: Check for Ghost secrets
+        id: secrets
+        run: |
+          if [ -z "$GHOST_URL" ] || [ -z "$GHOST_ADMIN_API_KEY" ]; then
+            echo "::notice::GHOST_URL or GHOST_ADMIN_API_KEY is not set yet, so nothing was sent to Ghost."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Did the theme change?
+        id: theme
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          # Upload the theme when it changed in this push, and on every manual run.
+          if [ "$EVENT" = "workflow_dispatch" ] || ! git diff --quiet HEAD~1 HEAD -- ghost-theme; then
+            echo "flag=--theme" >> "$GITHUB_OUTPUT"
+          else
+            echo "flag=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sync
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          python3 site/ghost_sync.py ${{ steps.theme.outputs.flag }} \
+            ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
